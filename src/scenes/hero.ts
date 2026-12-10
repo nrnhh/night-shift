@@ -14,37 +14,42 @@ function buildGrain(svg: SVGSVGElement): void {
   clearNode(svg);
   const rand = seededRandom(101);
   const rnd = (a: number, b: number) => a + rand() * (b - a);
-  for (let i = 0; i < 46; i++) {
-    const x = i * 22 + rnd(-6, 6);
-    let d = `M${x.toFixed(1)} -20`;
+  const buckets = ['', '', ''];
+  const widths = ['1.5', '2.3', '3.1'];
+  for (let i = 0; i < 40; i++) {
+    const x = i * 25 + rnd(-6, 6);
+    let d = `M${x.toFixed(0)} -20`;
     let y = -20;
     let cx = x;
     while (y < 720) {
-      const ny = y + rnd(60, 140);
+      const ny = y + rnd(75, 145);
       cx += rnd(-14, 14);
-      d += ` Q${(cx + rnd(-30, 30)).toFixed(1)} ${((y + ny) / 2).toFixed(1)} ${cx.toFixed(1)} ${ny.toFixed(1)}`;
+      d += ` Q${(cx + rnd(-28, 28)).toFixed(0)} ${((y + ny) / 2).toFixed(0)} ${cx.toFixed(0)} ${ny.toFixed(0)}`;
       y = ny;
     }
-    svg.appendChild(svgEl('path', { d, 'stroke-width': rnd(1.2, 3.4).toFixed(1) }));
+    buckets[i % 3] += `${d} `;
   }
-  for (let i = 0; i < 9; i++) {
+  buckets.forEach((d, idx) => {
+    svg.appendChild(svgEl('path', { d, 'stroke-width': widths[idx] }));
+  });
+  for (let i = 0; i < 8; i++) {
     const cx = rnd(80, 920);
     const cy = rnd(60, 640);
-    const r = rnd(10, 26);
+    const r = rnd(10, 24);
     svg.appendChild(
       svgEl('ellipse', {
-        cx: cx.toFixed(1),
-        cy: cy.toFixed(1),
-        rx: r.toFixed(1),
-        ry: (r * 2.4).toFixed(1),
+        cx: cx.toFixed(0),
+        cy: cy.toFixed(0),
+        rx: r.toFixed(0),
+        ry: (r * 2.4).toFixed(0),
       }),
     );
     svg.appendChild(
       svgEl('ellipse', {
-        cx: cx.toFixed(1),
-        cy: cy.toFixed(1),
-        rx: (r * 1.9).toFixed(1),
-        ry: (r * 3.6).toFixed(1),
+        cx: cx.toFixed(0),
+        cy: cy.toFixed(0),
+        rx: (r * 1.9).toFixed(0),
+        ry: (r * 3.6).toFixed(0),
       }),
     );
   }
@@ -64,7 +69,6 @@ export function init(root: HTMLElement, content: SiteContent): void {
 
   const grain = svgEl('svg', {
     id: 'grain',
-    class: 'ink',
     viewBox: '0 0 1000 700',
     preserveAspectRatio: 'none',
     'aria-hidden': 'true',
@@ -185,7 +189,6 @@ export function init(root: HTMLElement, content: SiteContent): void {
     }
     clampPuck(r.width, r.height);
   };
-  sizeAndRedraw();
   const ro = new ResizeObserver(sizeAndRedraw);
   ro.observe(section);
 

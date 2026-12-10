@@ -1,5 +1,3 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import iconAlert from '../art/icon-alert.svg?raw';
 import iconBell from '../art/icon-bell.svg?raw';
 import iconChart from '../art/icon-chart.svg?raw';
@@ -11,6 +9,7 @@ import iconMail from '../art/icon-mail.svg?raw';
 import iconScale from '../art/icon-scale.svg?raw';
 import { createTornEdge } from '../art/torn';
 import { clearNode, el, parseStaticSvg, seededRandom } from '../dom';
+import { loadGsap } from '../gsap-loader';
 import type { SiteContent } from '../i18n';
 
 const ICONS: Record<string, string> = {
@@ -80,28 +79,36 @@ export function init(root: HTMLElement, content: SiteContent): void {
   root.appendChild(section);
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let tween: gsap.core.Tween | null = null;
+  let cancelled = false;
+  let killTween: (() => void) | null = null;
+
   if (!reduce) {
-    try {
-      gsap.registerPlugin(ScrollTrigger);
-      const rand = seededRandom(505);
-      tween = gsap.from(grid.querySelectorAll('.panel'), {
-        y: 60,
-        rotation: () => -4 + rand() * 8,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'back.out(1.6)',
-        scrollTrigger: { trigger: grid, start: 'top 80%' },
+    loadGsap()
+      .then(({ gsap }) => {
+        if (cancelled) return;
+        const rand = seededRandom(505);
+        const tween = gsap.from(grid.querySelectorAll('.panel'), {
+          y: 60,
+          rotation: () => -4 + rand() * 8,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'back.out(1.6)',
+          scrollTrigger: { trigger: grid, start: 'top 80%' },
+        });
+        killTween = () => {
+          tween.scrollTrigger?.kill();
+          tween.kill();
+        };
+      })
+      .catch(() => {
+        // static fallback
       });
-    } catch {
-      // fallback static
-    }
   }
 
   cleanup = () => {
-    tween?.scrollTrigger?.kill();
-    tween?.kill();
+    cancelled = true;
+    killTween?.();
   };
 }
 

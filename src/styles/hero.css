@@ -136,11 +136,12 @@
 @media (max-width: 600px) {
   #puck {
     left: 58%;
-    top: 22%;
+    top: 40%;
   }
 
   #reveal {
-    top: 12%;
+    top: 11%;
+    max-width: 18ch;
   }
 
   .cue {

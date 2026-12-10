@@ -1,4 +1,9 @@
 import { expect, test } from '@playwright/test';
+import { allowLocalHttpWebkit } from './helpers';
+
+test.beforeEach(async ({ page, browserName, baseURL }) => {
+  await allowLocalHttpWebkit(page, browserName, baseURL);
+});
 
 test.describe('night-shift smoke', () => {
   test('loads with zero console errors and all 7 scenes visible in DOM', async ({ page }) => {
@@ -46,6 +51,8 @@ test.describe('night-shift smoke', () => {
   test('holding pour button fills meter and shows served message', async ({ page }) => {
     await page.goto('./');
     const holdBtn = page.locator('#holdBtn');
+    await holdBtn.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
     await holdBtn.scrollIntoViewIfNeeded();
     const box = await holdBtn.boundingBox();
     expect(box).not.toBeNull();

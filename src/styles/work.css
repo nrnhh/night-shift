@@ -109,6 +109,8 @@
   background: var(--red);
   position: relative;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
 }
 
 .panel:nth-child(3n + 2) .art {

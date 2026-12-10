@@ -9,10 +9,12 @@ function buildScratch(svg: SVGSVGElement, seed: number): void {
   clearNode(svg);
   const rand = seededRandom(seed);
   const rnd = (a: number, b: number) => a + rand() * (b - a);
-  for (let x = 0; x < 1000; x += rnd(3, 9)) {
+  let d = '';
+  for (let x = 0; x < 1000; x += rnd(4, 10)) {
     const h = rnd(40, 600);
-    svg.appendChild(svgEl('path', { d: `M${x.toFixed(1)} 0 V${h.toFixed(0)}` }));
+    d += `M${x.toFixed(0)} 0 V${h.toFixed(0)} `;
   }
+  svg.appendChild(svgEl('path', { d }));
 }
 
 export function init(root: HTMLElement, content: SiteContent): void {
@@ -93,7 +95,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
       stopLoop();
       return;
     }
-    const dt = Math.min(0.05, (ts - (last || ts)) / 1000);
+    const dt = Math.min(0.15, (ts - (last || ts)) / 1000);
     last = ts;
 
     const targetAng = hold && !done ? 105 : 0;

@@ -1,7 +1,6 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createTornEdge } from '../art/torn';
 import { clearNode, el } from '../dom';
+import { loadGsap } from '../gsap-loader';
 import type { SiteContent } from '../i18n';
 
 let cleanup: (() => void) | null = null;
@@ -67,40 +66,48 @@ export function init(root: HTMLElement, content: SiteContent): void {
   nextBtn.addEventListener('click', onNext);
   strip.addEventListener('keydown', onKeyDown);
 
-  let tween: gsap.core.Tween | null = null;
+  let cancelled = false;
+  let killTween: (() => void) | null = null;
+
   if (reduce) {
     document.documentElement.classList.remove('html-gsap');
   } else {
-    try {
-      gsap.registerPlugin(ScrollTrigger);
-      document.documentElement.classList.add('html-gsap');
-      tween = gsap.to(strip, {
-        x: () => -Math.max(0, strip.scrollWidth - window.innerWidth),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: () => {
-            const dist = Math.max(1, strip.scrollWidth - window.innerWidth);
-            const maxPhoneDist = Math.round(window.innerHeight * 1.45);
-            return '+=' + (isPhone ? Math.min(dist, maxPhoneDist) : dist);
+    loadGsap()
+      .then(({ gsap }) => {
+        if (cancelled) return;
+        document.documentElement.classList.add('html-gsap');
+        const tween = gsap.to(strip, {
+          x: () => -Math.max(0, strip.scrollWidth - window.innerWidth),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: () => {
+              const dist = Math.max(1, strip.scrollWidth - window.innerWidth);
+              const maxPhoneDist = Math.round(window.innerHeight * 1.45);
+              return '+=' + (isPhone ? Math.min(dist, maxPhoneDist) : dist);
+            },
+            pin: true,
+            scrub: 0.5,
+            invalidateOnRefresh: true,
           },
-          pin: true,
-          scrub: 0.5,
-          invalidateOnRefresh: true,
-        },
+        });
+        killTween = () => {
+          tween.scrollTrigger?.kill();
+          tween.kill();
+        };
+      })
+      .catch(() => {
+        document.documentElement.classList.remove('html-gsap');
       });
-    } catch {
-      document.documentElement.classList.remove('html-gsap');
-    }
   }
 
   cleanup = () => {
+    cancelled = true;
     prevBtn.removeEventListener('click', onPrev);
     nextBtn.removeEventListener('click', onNext);
     strip.removeEventListener('keydown', onKeyDown);
-    tween?.scrollTrigger?.kill();
-    tween?.kill();
+    killTween?.();
   };
 }
 

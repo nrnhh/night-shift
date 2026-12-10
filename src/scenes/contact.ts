@@ -1,7 +1,6 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createTornEdge } from '../art/torn';
 import { clearNode, el } from '../dom';
+import { loadGsap } from '../gsap-loader';
 import type { SiteContent } from '../i18n';
 
 let cleanup: (() => void) | null = null;
@@ -62,25 +61,33 @@ export function init(root: HTMLElement, content: SiteContent): void {
   root.appendChild(section);
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let tween: gsap.core.Tween | null = null;
+  let cancelled = false;
+  let killTween: (() => void) | null = null;
+
   if (!reduce) {
-    try {
-      gsap.registerPlugin(ScrollTrigger);
-      tween = gsap.from(heading, {
-        yPercent: 40,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: section, start: 'top 70%' },
+    loadGsap()
+      .then(({ gsap }) => {
+        if (cancelled) return;
+        const tween = gsap.from(heading, {
+          yPercent: 40,
+          opacity: 0,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: section, start: 'top 70%' },
+        });
+        killTween = () => {
+          tween.scrollTrigger?.kill();
+          tween.kill();
+        };
+      })
+      .catch(() => {
+        // static fallback
       });
-    } catch {
-      // static fallback
-    }
   }
 
   cleanup = () => {
-    tween?.scrollTrigger?.kill();
-    tween?.kill();
+    cancelled = true;
+    killTween?.();
   };
 }
 
