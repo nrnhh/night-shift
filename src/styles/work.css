@@ -16,8 +16,71 @@
 
 #work .sub {
   color: var(--muted);
+  margin: 0 0 28px;
+  max-width: 62ch;
+}
+
+.numbers-band {
+  background: #0d0a0a;
+  color: #f3eee4;
+  border: 3px solid var(--text);
+  box-shadow: 6px 6px 0 var(--red);
+  padding: 20px 22px;
   margin: 0 0 36px;
-  max-width: 56ch;
+}
+
+.numbers-title {
+  display: inline-block;
+  font: italic 900 18px/1.1 "Bodoni Moda", serif;
+  color: #f3eee4;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--red);
+  padding-bottom: 4px;
+}
+
+.numbers-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 18px 24px;
+}
+
+.num-item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.num-val {
+  font: italic 900 clamp(34px, 4.5vw, 52px)/0.92 "Bodoni Moda", serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--cyan);
+  flex: none;
+}
+
+.num-lbl {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #f3eee4;
+  font-weight: 600;
+}
+
+.security-band {
+  margin: 34px 0 0;
+  padding: 16px 20px;
+  border: 2px solid var(--text);
+  border-left: 6px solid var(--red);
+  background: var(--paper);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.security-band strong {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-style: italic;
+  font-weight: 900;
 }
 
 .grid {

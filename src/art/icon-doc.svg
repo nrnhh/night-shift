@@ -1,0 +1,8 @@
+<svg viewBox="-160 -60 320 120" preserveAspectRatio="xMidYMid meet" class="ink" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#0d0a0a" stroke-width="3" fill="#f3eee4">
+    <path d="M-38 -46 H16 L38 -24 V46 H-38 Z"/>
+    <path d="M16 -46 V-24 H38" fill="#d0101a"/>
+    <path d="M-24 -14 H22 M-24 2 H22 M-24 18 H8" fill="none"/>
+    <rect x="-24" y="28" width="32" height="8" fill="#27b2e8"/>
+  </g>
+</svg>

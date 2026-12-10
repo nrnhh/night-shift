@@ -1,8 +1,11 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import iconAlert from '../art/icon-alert.svg?raw';
 import iconBell from '../art/icon-bell.svg?raw';
 import iconChart from '../art/icon-chart.svg?raw';
 import iconDag from '../art/icon-dag.svg?raw';
+import iconDoc from '../art/icon-doc.svg?raw';
+import iconEye from '../art/icon-eye.svg?raw';
 import iconForm from '../art/icon-form.svg?raw';
 import iconMail from '../art/icon-mail.svg?raw';
 import iconScale from '../art/icon-scale.svg?raw';
@@ -17,6 +20,9 @@ const ICONS: Record<string, string> = {
   form: iconForm,
   chart: iconChart,
   bell: iconBell,
+  alert: iconAlert,
+  eye: iconEye,
+  doc: iconDoc,
 };
 
 let cleanup: (() => void) | null = null;
@@ -35,6 +41,18 @@ export function init(root: HTMLElement, content: SiteContent): void {
   inner.appendChild(el('h2', { id: 'workT' }, content.work.heading));
   inner.appendChild(el('p', { class: 'sub' }, content.work.sub));
 
+  const numbersBand = el('div', { class: 'numbers-band', 'aria-label': content.work.numbersLabel });
+  const numbersTitle = el('span', { class: 'numbers-title' }, content.work.numbersLabel);
+  const numbersList = el('dl', { class: 'numbers-list' });
+  content.work.numbers.forEach((stat) => {
+    const item = el('div', { class: 'num-item' });
+    item.appendChild(el('dt', { class: 'num-val' }, stat.value));
+    item.appendChild(el('dd', { class: 'num-lbl' }, stat.label));
+    numbersList.appendChild(item);
+  });
+  numbersBand.append(numbersTitle, numbersList);
+  inner.appendChild(numbersBand);
+
   const grid = el('div', { class: 'grid', id: 'grid' });
   content.work.items.forEach((item) => {
     const panel = el('article', { class: 'panel' });
@@ -52,6 +70,12 @@ export function init(root: HTMLElement, content: SiteContent): void {
   });
 
   inner.appendChild(grid);
+
+  const secBand = el('p', { class: 'security-band' });
+  secBand.appendChild(el('strong', undefined, `${content.work.securityLabel}: `));
+  secBand.appendChild(document.createTextNode(content.work.securityLine));
+  inner.appendChild(secBand);
+
   section.append(createTornEdge('var(--deep)', 1404), inner);
   root.appendChild(section);
 

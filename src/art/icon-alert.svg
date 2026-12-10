@@ -1,0 +1,7 @@
+<svg viewBox="-160 -60 320 120" preserveAspectRatio="xMidYMid meet" class="ink" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#0d0a0a" stroke-width="3.5" fill="#f3eee4" stroke-linejoin="round">
+    <polygon points="0,-46 52,38 -52,38"/>
+    <line x1="0" y1="-16" x2="0" y2="12" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="0" cy="24" r="4.5" fill="#d0101a" stroke="none"/>
+  </g>
+</svg>
