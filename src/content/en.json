@@ -31,7 +31,7 @@
   "pour": {
     "sectionAria": "Interactive: pour the query",
     "heading": "Pour the query.",
-    "lead": "SQL against FONET's Oracle and PostgreSQL databases, shaped with Python and served before anyone asks. Hold the button and watch a report get made.",
+    "lead": "SQL against Oracle and PostgreSQL hospital databases, shaped with Python and served before anyone asks. Hold the button and watch a report get made.",
     "holdLines": ["HOLD", "TO", "POUR"],
     "holdAria": "Press and hold to pour",
     "pouring": "Pouring…",

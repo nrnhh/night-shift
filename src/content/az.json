@@ -31,7 +31,7 @@
   "pour": {
     "sectionAria": "İnteraktiv: sorğunu süz",
     "heading": "Sorğunu süz.",
-    "lead": "FONET-in Oracle və PostgreSQL bazalarına yazılmış SQL sorğuları Python ilə formalaşdırılır və heç kim istəmədən hazır olur. Düyməni basılı saxla və hesabatın hazırlanmasını izlə.",
+    "lead": "Oracle və PostgreSQL xəstəxana bazalarına yazılmış SQL sorğuları Python ilə formalaşdırılır və heç kim istəmədən hazır olur. Düyməni basılı saxla və hesabatın hazırlanmasını izlə.",
     "holdLines": ["SÜZMƏK", "ÜÇÜN", "BAS"],
     "holdAria": "Süzmək üçün basılı saxlayın",
     "pouring": "Süzülür…",

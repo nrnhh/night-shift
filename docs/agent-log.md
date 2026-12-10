@@ -1,3 +1,14 @@
+## 2026-12-10 12:41 — FONET name removed (Antigravity)
+- Commit: fix/remove-fonet-name squash-merged to main · Deploy: yes, https://nrnhh.github.io/night-shift/
+- Changed:
+  - Replaced bottle label in `src/art/pour-stage.svg` with `ORACLE` / `SQL · PG` (centered, same font/sizing).
+  - Removed `FONET` from EN and AZ pour scene copy in `src/content/en.json` and `src/content/az.json` (kept Oracle & PostgreSQL hospital databases).
+  - Added `/fonet/i` to `tests/unit/leak-guard.test.ts` so the vendor name can never re-enter `src/`, `public/`, or `index.html`.
+- Migrations/functions: none
+- Tests: unit 8/8 / e2e 45/45 (desktop Chromium, iPhone 15 WebKit, Pixel 7 Chromium) + live smoke & bundle check, all green
+- Owner action needed: none
+- Known issues / follow-ups: none
+
 ## 2026-12-10 12:34 — Employer name → NETRONE GROUP (Antigravity)
 - Commit: fix/employer-name squash-merged to main · Deploy: yes, https://nrnhh.github.io/night-shift/
 - Changed:
