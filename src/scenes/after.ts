@@ -1,0 +1,103 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import afterFlightRaw from '../art/after-flight.svg?raw';
+import { clearNode, el, parseStaticSvg, seededRandom, svgEl } from '../dom';
+import type { SiteContent } from '../i18n';
+
+let cleanup: (() => void) | null = null;
+
+function buildScratch(svg: SVGSVGElement, seed: number): void {
+  clearNode(svg);
+  const rand = seededRandom(seed);
+  const rnd = (a: number, b: number) => a + rand() * (b - a);
+  for (let x = 0; x < 1000; x += rnd(3, 9)) {
+    const h = rnd(40, 600);
+    svg.appendChild(svgEl('path', { d: `M${x.toFixed(1)} 0 V${h.toFixed(0)}` }));
+  }
+}
+
+export function init(root: HTMLElement, content: SiteContent): void {
+  destroy();
+  clearNode(root);
+
+  const section = el('section', {
+    id: 'after',
+    class: 'scene',
+    'aria-label': content.after.sectionAria,
+  });
+
+  const scr = svgEl('svg', {
+    class: 'scr',
+    id: 'scr2',
+    preserveAspectRatio: 'none',
+    viewBox: '0 0 1000 600',
+    'aria-hidden': 'true',
+  });
+  buildScratch(scr, 404);
+
+  const heading = el('h2', undefined, content.after.heading);
+  const flight = el('div', { class: 'flight' });
+  const svg = parseStaticSvg(afterFlightRaw);
+
+  content.after.envelopes.forEach((label, idx) => {
+    const txt = svg.querySelector(`[data-env-label="${idx}"]`);
+    if (txt) txt.textContent = label;
+  });
+
+  const ul = el('ul', { class: 'lines', id: 'lines' });
+  const lineEls = content.after.lines.map((item) => {
+    const li = el('li');
+    li.appendChild(el('b', undefined, item.title));
+    li.appendChild(document.createTextNode(item.body));
+    ul.appendChild(li);
+    return li;
+  });
+
+  flight.append(svg, ul);
+  section.append(scr, heading, flight);
+  root.appendChild(section);
+
+  const planes = [...svg.querySelectorAll<SVGUseElement>('#planes .pl')];
+  const routes = ['#r1', '#r2', '#r3'].map((sel) => svg.querySelector<SVGPathElement>(sel));
+
+  const placePlanes = (p: number) => {
+    planes.forEach((pl, i) => {
+      const r = routes[i];
+      if (!r) return;
+      const L = r.getTotalLength();
+      const k = Math.max(0, Math.min(1, (p - i * 0.16) / 0.55));
+      const a = r.getPointAtLength(k * L);
+      const b = r.getPointAtLength(Math.min(L, k * L + 2));
+      const deg = Math.atan2(b.y - a.y, b.x - a.x) * 57.3;
+      pl.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${deg}) translate(-23 -14)`);
+      pl.style.opacity = k > 0 && k < 1 ? '1' : '0';
+      lineEls[i]?.classList.toggle('on', p > i * 0.2 + 0.12);
+    });
+  };
+  placePlanes(0);
+
+  let st: ScrollTrigger | null = null;
+  try {
+    gsap.registerPlugin(ScrollTrigger);
+    st = ScrollTrigger.create({
+      trigger: section,
+      start: 'top top',
+      end: '+=130%',
+      pin: true,
+      scrub: 0.5,
+      onUpdate: (s) => placePlanes(s.progress),
+    });
+  } catch {
+    placePlanes(1);
+    lineEls.forEach((l) => l.classList.add('on'));
+  }
+
+  cleanup = () => {
+    st?.kill();
+  };
+}
+
+export function destroy(): void {
+  cleanup?.();
+  cleanup = null;
+}

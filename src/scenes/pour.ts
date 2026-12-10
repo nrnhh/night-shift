@@ -1,0 +1,169 @@
+import pourStageRaw from '../art/pour-stage.svg?raw';
+import { clearNode, el, parseStaticSvg, seededRandom, svgEl } from '../dom';
+import type { SiteContent } from '../i18n';
+
+let cleanup: (() => void) | null = null;
+
+function buildScratch(svg: SVGSVGElement, seed: number): void {
+  clearNode(svg);
+  const rand = seededRandom(seed);
+  const rnd = (a: number, b: number) => a + rand() * (b - a);
+  for (let x = 0; x < 1000; x += rnd(3, 9)) {
+    const h = rnd(40, 600);
+    svg.appendChild(svgEl('path', { d: `M${x.toFixed(1)} 0 V${h.toFixed(0)}` }));
+  }
+}
+
+export function init(root: HTMLElement, content: SiteContent): void {
+  destroy();
+  clearNode(root);
+
+  const section = el('section', {
+    id: 'pour',
+    class: 'scene',
+    'aria-label': content.pour.sectionAria,
+  });
+
+  const scr = svgEl('svg', {
+    class: 'scr',
+    id: 'scr1',
+    preserveAspectRatio: 'none',
+    viewBox: '0 0 1000 600',
+    'aria-hidden': 'true',
+  });
+  buildScratch(scr, 303);
+
+  const wrap = el('div', { class: 'pour-wrap' });
+  const left = el('div');
+  left.appendChild(el('h2', undefined, content.pour.heading));
+  left.appendChild(el('p', undefined, content.pour.lead));
+
+  const meter = el('div', { id: 'meter', 'aria-hidden': 'true' });
+  const meterBar = el('i');
+  meter.appendChild(meterBar);
+
+  const served = el('p', { id: 'served', 'aria-live': 'polite' });
+  const again = el('button', { id: 'again', type: 'button' }, content.pour.again);
+  left.append(meter, served, again);
+
+  const stage = el('div', { class: 'stage' });
+  const stageSvg = parseStaticSvg(pourStageRaw);
+  const holdBtn = el('button', {
+    id: 'holdBtn',
+    class: 'hint',
+    type: 'button',
+    'aria-label': content.pour.holdAria,
+  });
+  content.pour.holdLines.forEach((line, idx) => {
+    if (idx > 0) holdBtn.appendChild(document.createElement('br'));
+    holdBtn.appendChild(document.createTextNode(line));
+  });
+  stage.append(stageSvg, holdBtn);
+
+  wrap.append(left, stage);
+  section.append(scr, wrap);
+  root.appendChild(section);
+
+  const bottle = stageSvg.querySelector('#bottle') as SVGGElement | null;
+  const stream = stageSvg.querySelector('#stream') as SVGPathElement | null;
+  const liquid = stageSvg.querySelector('#liquid') as SVGRectElement | null;
+  const lh = stageSvg.querySelector('#liqHatch') as SVGRectElement | null;
+
+  let hold = false;
+  let ang = 0;
+  let fill = 0;
+  let last = 0;
+  let done = false;
+  let rafId = 0;
+
+  const tick = (ts: number) => {
+    const dt = Math.min(0.05, (ts - (last || ts)) / 1000);
+    last = ts;
+    ang += ((hold && !done ? 105 : 0) - ang) * Math.min(1, dt * (hold ? 4 : 6));
+    bottle?.setAttribute('transform', `translate(380 150) rotate(${ang.toFixed(2)})`);
+    const pouring = ang > 92 && hold && !done;
+    const off = Number(stream?.getAttribute('stroke-dashoffset') ?? '320');
+    const nextOff = Math.max(0, Math.min(320, off + (pouring ? -900 : 900) * dt));
+    stream?.setAttribute('stroke-dashoffset', String(nextOff));
+    if (pouring && nextOff < 60) {
+      fill = Math.min(1, fill + dt * 0.26);
+    }
+    const y = (338 - fill * 124).toFixed(1);
+    liquid?.setAttribute('y', y);
+    lh?.setAttribute('y', y);
+    meterBar.style.width = `${fill * 100}%`;
+    if (fill >= 1 && !done) {
+      done = true;
+      hold = false;
+      served.textContent = content.pour.served;
+      again.style.visibility = 'visible';
+    }
+    rafId = requestAnimationFrame(tick);
+  };
+  rafId = requestAnimationFrame(tick);
+
+  const onStart = (e: Event) => {
+    e.preventDefault();
+    if (done) return;
+    hold = true;
+    if ('pointerId' in e && typeof (e as PointerEvent).pointerId === 'number') {
+      holdBtn.setPointerCapture((e as PointerEvent).pointerId);
+    }
+    served.textContent = content.pour.pouring;
+  };
+
+  const onEnd = () => {
+    hold = false;
+    if (!done) {
+      served.textContent = fill > 0 ? content.pour.keepHolding : '';
+    }
+  };
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+      onStart(e);
+    }
+  };
+
+  const onKeyUp = (e: KeyboardEvent) => {
+    if (e.key === ' ' || e.key === 'Enter') {
+      onEnd();
+    }
+  };
+
+  const onContext = (e: Event) => e.preventDefault();
+
+  const onAgain = () => {
+    fill = 0;
+    done = false;
+    served.textContent = '';
+    again.style.visibility = 'hidden';
+    holdBtn.focus();
+  };
+
+  holdBtn.addEventListener('pointerdown', onStart);
+  holdBtn.addEventListener('pointerup', onEnd);
+  holdBtn.addEventListener('pointercancel', onEnd);
+  holdBtn.addEventListener('lostpointercapture', onEnd);
+  holdBtn.addEventListener('keydown', onKeyDown);
+  holdBtn.addEventListener('keyup', onKeyUp);
+  holdBtn.addEventListener('contextmenu', onContext);
+  again.addEventListener('click', onAgain);
+
+  cleanup = () => {
+    cancelAnimationFrame(rafId);
+    holdBtn.removeEventListener('pointerdown', onStart);
+    holdBtn.removeEventListener('pointerup', onEnd);
+    holdBtn.removeEventListener('pointercancel', onEnd);
+    holdBtn.removeEventListener('lostpointercapture', onEnd);
+    holdBtn.removeEventListener('keydown', onKeyDown);
+    holdBtn.removeEventListener('keyup', onKeyUp);
+    holdBtn.removeEventListener('contextmenu', onContext);
+    again.removeEventListener('click', onAgain);
+  };
+}
+
+export function destroy(): void {
+  cleanup?.();
+  cleanup = null;
+}

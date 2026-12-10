@@ -1,0 +1,83 @@
+#before {
+  background: var(--paper);
+  color: var(--text);
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4vw;
+  padding: 90px max(5vw, 16px) 60px;
+}
+
+#before h2 {
+  font-size: clamp(36px, 5vw, 64px);
+}
+
+#before .lead {
+  color: var(--muted);
+  max-width: 44ch;
+  margin: 16px 0 22px;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.steps li {
+  border: 2px solid var(--text);
+  padding: 6px 12px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.steps li.on {
+  background: var(--red);
+  border-color: var(--red);
+  color: #f3eee4;
+  transform: rotate(-2deg);
+}
+
+.desk {
+  position: relative;
+  height: min(62vh, 460px);
+  color: var(--text);
+}
+
+.desk svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sheet {
+  position: absolute;
+  left: 50%;
+  width: min(36vw, 220px);
+  aspect-ratio: 3 / 4;
+  margin-left: calc(min(36vw, 220px) / -2);
+  background: #fbf8f1;
+  border: 2px solid #0d0a0a;
+  box-shadow: 3px 3px 0 #0d0a0a;
+  background-image: repeating-linear-gradient(#fbf8f1 0 14px, #9a9089 14px 15px);
+  background-size: 70% 100%;
+  background-repeat: no-repeat;
+  background-position: 15% 30px;
+}
+
+@media (max-width: 700px) {
+  #before {
+    grid-template-columns: 1fr;
+    padding-top: 80px;
+  }
+
+  .desk {
+    height: 46vh;
+  }
+}

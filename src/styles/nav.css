@@ -1,0 +1,48 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px max(4vw, 14px);
+  pointer-events: none;
+}
+
+.logo {
+  pointer-events: auto;
+  font: italic 900 22px/1 "Bodoni Moda", serif;
+  color: #f3eee4;
+  text-decoration: none;
+  mix-blend-mode: difference;
+}
+
+.menu {
+  pointer-events: auto;
+  display: flex;
+  gap: 2px;
+  background: #f3eee4;
+  padding: 4px;
+  border: 2px solid #0d0a0a;
+  box-shadow: 3px 3px 0 #0d0a0a;
+  flex-wrap: wrap;
+}
+
+.menu a {
+  font: 700 13px/1 "Archivo Narrow", sans-serif;
+  color: #0d0a0a;
+  text-decoration: none;
+  padding: 10px 12px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background: var(--red);
+  color: #f3eee4;
+  outline: none;
+}

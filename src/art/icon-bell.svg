@@ -1,0 +1,9 @@
+<svg viewBox="-160 -60 320 120" preserveAspectRatio="xMidYMid meet" class="ink" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#0d0a0a" stroke-width="3.5" fill="#f3eee4">
+    <rect x="-80" y="-9" width="160" height="18"/>
+    <rect x="-66" y="-36" width="20" height="72" fill="#0d0a0a"/>
+    <rect x="46" y="-36" width="20" height="72" fill="#0d0a0a"/>
+    <rect x="-92" y="-24" width="16" height="48"/>
+    <rect x="76" y="-24" width="16" height="48"/>
+  </g>
+</svg>

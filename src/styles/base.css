@@ -1,0 +1,78 @@
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 17px/1.55 "Archivo Narrow", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, h3 {
+  font-family: "Bodoni Moda", Didot, Georgia, serif;
+  font-weight: 900;
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene {
+  position: relative;
+  overflow: hidden;
+}
+
+.ink {
+  filter: url(#rough);
+}
+
+.hint {
+  display: inline-grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #f3eee4;
+  color: #0d0a0a;
+  font: 700 12px/1.05 "Archivo Narrow", sans-serif;
+  text-align: center;
+  box-shadow: 0 0 0 2px #0d0a0a, 4px 5px 0 #0d0a0a;
+}
+
+.torn {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 38px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.torn-top {
+  top: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

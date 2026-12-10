@@ -1,0 +1,193 @@
+import { clearNode, el, seededRandom, svgEl } from '../dom';
+import type { SiteContent } from '../i18n';
+
+let cleanup: (() => void) | null = null;
+
+function buildGrain(svg: SVGSVGElement): void {
+  clearNode(svg);
+  const rand = seededRandom(101);
+  const rnd = (a: number, b: number) => a + rand() * (b - a);
+  for (let i = 0; i < 46; i++) {
+    const x = i * 22 + rnd(-6, 6);
+    let d = `M${x.toFixed(1)} -20`;
+    let y = -20;
+    let cx = x;
+    while (y < 720) {
+      const ny = y + rnd(60, 140);
+      cx += rnd(-14, 14);
+      d += ` Q${(cx + rnd(-30, 30)).toFixed(1)} ${((y + ny) / 2).toFixed(1)} ${cx.toFixed(1)} ${ny.toFixed(1)}`;
+      y = ny;
+    }
+    svg.appendChild(svgEl('path', { d, 'stroke-width': rnd(1.2, 3.4).toFixed(1) }));
+  }
+  for (let i = 0; i < 9; i++) {
+    const cx = rnd(80, 920);
+    const cy = rnd(60, 640);
+    const r = rnd(10, 26);
+    svg.appendChild(
+      svgEl('ellipse', {
+        cx: cx.toFixed(1),
+        cy: cy.toFixed(1),
+        rx: r.toFixed(1),
+        ry: (r * 2.4).toFixed(1),
+      }),
+    );
+    svg.appendChild(
+      svgEl('ellipse', {
+        cx: cx.toFixed(1),
+        cy: cy.toFixed(1),
+        rx: (r * 1.9).toFixed(1),
+        ry: (r * 3.6).toFixed(1),
+      }),
+    );
+  }
+}
+
+export function init(root: HTMLElement, content: SiteContent): void {
+  destroy();
+  clearNode(root);
+
+  const section = el('section', {
+    id: 'top',
+    class: 'scene',
+    'aria-label': content.hero.sectionAria,
+  });
+
+  const grain = svgEl('svg', {
+    id: 'grain',
+    class: 'ink',
+    viewBox: '0 0 1000 700',
+    preserveAspectRatio: 'none',
+    'aria-hidden': 'true',
+  });
+  buildGrain(grain);
+
+  const canvas = el('canvas', { id: 'splat', 'aria-hidden': 'true' });
+  const reveal = el('p', { id: 'reveal' }, content.hero.reveal);
+
+  const puck = el('button', {
+    id: 'puck',
+    class: 'hint',
+    type: 'button',
+    'aria-label': content.hero.puckAria,
+  });
+  content.hero.puckLines.forEach((line, idx) => {
+    if (idx > 0) puck.appendChild(document.createElement('br'));
+    puck.appendChild(document.createTextNode(line));
+  });
+
+  const heroCopy = el('div', { class: 'hero-copy' });
+  heroCopy.appendChild(el('span', { class: 'tag' }, content.hero.tag));
+  heroCopy.appendChild(el('h1', undefined, content.hero.name));
+  heroCopy.appendChild(el('p', undefined, content.hero.subtitle));
+
+  const cue = el('span', { class: 'cue' }, content.hero.cue);
+
+  section.append(grain, canvas, reveal, puck, heroCopy, cue);
+  root.appendChild(section);
+
+  const ctx = canvas.getContext('2d');
+  const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+
+  const size = () => {
+    const r = section.getBoundingClientRect();
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(r.width * d));
+    canvas.height = Math.max(1, Math.floor(r.height * d));
+    ctx?.setTransform(d, 0, 0, d, 0, 0);
+  };
+  size();
+  const ro = new ResizeObserver(size);
+  ro.observe(section);
+
+  const splash = (x: number, y: number) => {
+    if (!ctx) return;
+    const R = rnd(14, 34);
+    ctx.fillStyle = '#ff2b2b';
+    ctx.strokeStyle = '#3d0306';
+    ctx.lineWidth = 2;
+    const blob = (bx: number, by: number, r: number) => {
+      ctx.beginPath();
+      for (let a = 0; a <= Math.PI * 2 + 0.01; a += Math.PI / 7) {
+        const rr = r * rnd(0.75, 1.15);
+        ctx.lineTo(bx + Math.cos(a) * rr, by + Math.sin(a) * rr);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    };
+    blob(x, y, R);
+    for (let i = 0; i < 6; i++) {
+      const a = rnd(0, 7);
+      const d = R * rnd(1.2, 2.4);
+      blob(x + Math.cos(a) * d, y + Math.sin(a) * d, rnd(2, R * 0.35));
+    }
+    if (Math.random() < 0.4) {
+      ctx.fillRect(x - 2, y, 4, rnd(20, 70));
+    }
+  };
+
+  let drag: { dx: number; dy: number; lx: number; ly: number } | null = null;
+  let trail = 0;
+
+  const onPointerDown = (e: PointerEvent) => {
+    const r = puck.getBoundingClientRect();
+    const h = section.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, lx: e.clientX, ly: e.clientY };
+    puck.setPointerCapture(e.pointerId);
+    puck.style.left = `${r.left - h.left}px`;
+    puck.style.top = `${r.top - h.top}px`;
+  };
+
+  const onPointerMove = (e: PointerEvent) => {
+    if (!drag) return;
+    const h = section.getBoundingClientRect();
+    const x = Math.max(0, Math.min(h.width - 78, e.clientX - h.left - drag.dx));
+    const y = Math.max(60, Math.min(h.height - 78, e.clientY - h.top - drag.dy));
+    puck.style.left = `${x}px`;
+    puck.style.top = `${y}px`;
+    const m = Math.hypot(e.clientX - drag.lx, e.clientY - drag.ly);
+    if (m > 26) {
+      splash(x + 39, y + 39);
+      drag.lx = e.clientX;
+      drag.ly = e.clientY;
+      trail += m;
+      if (trail > 700) reveal.classList.add('on');
+    }
+  };
+
+  const endDrag = () => {
+    drag = null;
+  };
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const h = section.getBoundingClientRect();
+      for (let i = 0; i < 5; i++) {
+        splash(rnd(40, Math.max(80, h.width - 40)), rnd(80, Math.max(120, h.height * 0.6)));
+      }
+      reveal.classList.add('on');
+    }
+  };
+
+  puck.addEventListener('pointerdown', onPointerDown);
+  puck.addEventListener('pointermove', onPointerMove);
+  puck.addEventListener('pointerup', endDrag);
+  puck.addEventListener('pointercancel', endDrag);
+  puck.addEventListener('keydown', onKeyDown);
+
+  cleanup = () => {
+    ro.disconnect();
+    puck.removeEventListener('pointerdown', onPointerDown);
+    puck.removeEventListener('pointermove', onPointerMove);
+    puck.removeEventListener('pointerup', endDrag);
+    puck.removeEventListener('pointercancel', endDrag);
+    puck.removeEventListener('keydown', onKeyDown);
+  };
+}
+
+export function destroy(): void {
+  cleanup?.();
+  cleanup = null;
+}

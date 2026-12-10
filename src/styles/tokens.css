@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light dark;
+  --red: #d0101a;
+  --deep: #7c060c;
+  --ink: #0d0a0a;
+  --cyan: #27b2e8;
+  --paper: light-dark(#f3eee4, #191514);
+  --text: light-dark(#0d0a0a, #f3eee4);
+  --muted: light-dark(#4a4141, #b9aea4);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

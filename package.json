@@ -1,0 +1,26 @@
+{
+  "name": "night-shift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "test:e2e": "playwright test --workers 1",
+    "og": "npx tsx scripts/og.ts"
+  },
+  "dependencies": {
+    "@fontsource/archivo-narrow": "^5.1.0",
+    "@fontsource/bodoni-moda": "^5.1.0",
+    "gsap": "^3.12.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^5.7.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,10 @@
+<svg viewBox="0 0 400 460" aria-hidden="true" class="ink" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(330 70)" stroke="currentColor" stroke-width="3" fill="var(--paper)">
+    <circle r="52"/>
+    <circle r="44" fill="url(#hatch)" opacity=".25"/>
+    <line id="hand" x1="0" y1="0" x2="0" y2="-36" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="22" y2="0" stroke-linecap="round"/>
+  </g>
+  <path d="M10 440 H390" stroke="currentColor" stroke-width="4"/>
+  <rect x="20" y="444" width="360" height="16" fill="url(#hatch)"/>
+</svg>

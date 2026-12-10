@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Nuran Hasanov — The Night Shift",
+    "description": "Nuran Hasanov — Head of Analytics & Reporting at NETRO1SOFT, Baku. I turn hospital databases into reports that arrive on their own."
+  },
+  "nav": {
+    "logoAria": "Nuran Hasanov, back to top",
+    "sectionsAria": "Sections",
+    "experience": "Experience",
+    "work": "Work",
+    "path": "Path",
+    "contact": "Contact"
+  },
+  "hero": {
+    "sectionAria": "Opening scene",
+    "reveal": "Raw data, everywhere. Someone has to make sense of it.",
+    "puckLines": ["HOLD", "&", "MOVE"],
+    "puckAria": "Drag me to splash ink on the scene",
+    "tag": "The Night Shift · an illustrated portfolio",
+    "name": "Nuran Hasanov",
+    "subtitle": "Head of Analytics & Reporting at NETRO1SOFT, Baku. I turn hospital databases into reports that arrive on their own.",
+    "cue": "Scroll ↓"
+  },
+  "before": {
+    "sectionAria": "Before automation",
+    "heading": "Every morning, by hand.",
+    "lead": "Before the bots, reports were exported from the clinic system, reconciled in spreadsheets and emailed out one by one, every day and for every branch. That's slow, it's easy to get wrong, and the problems only show up after they've already happened.",
+    "steps": ["Export", "Copy", "Reconcile", "Format", "Send", "Repeat"]
+  },
+  "pour": {
+    "sectionAria": "Interactive: pour the query",
+    "heading": "Pour the query.",
+    "lead": "SQL against FONET's Oracle and PostgreSQL databases, shaped with Python and served before anyone asks. Hold the button and watch a report get made.",
+    "holdLines": ["HOLD", "TO", "POUR"],
+    "holdAria": "Press and hold to pour",
+    "pouring": "Pouring…",
+    "keepHolding": "Keep holding to fill the glass.",
+    "served": "Report served, 08:00 sharp.",
+    "again": "Pour another"
+  },
+  "after": {
+    "sectionAria": "After automation",
+    "heading": "Now the reports fly themselves.",
+    "envelopes": ["Management", "Finance", "Branches"],
+    "lines": [
+      {
+        "title": "On schedule",
+        "body": "Telegram bots and email reports land before the working day starts."
+      },
+      {
+        "title": "Ahead of trouble",
+        "body": "Risk reports on deleted and cancelled services catch problems early instead of after the fact."
+      },
+      {
+        "title": "Nobody babysits logs",
+        "body": "Jobs run as Airflow DAGs and raise an alert the moment one fails."
+      }
+    ]
+  },
+  "work": {
+    "heading": "Case files",
+    "sub": "Most of these run every day at Baku Medical Plaza, inside the FONET clinic system, its databases and the people who depend on them.",
+    "items": [
+      {
+        "title": "Deleted-services risk reports",
+        "description": "Daily email bots, one per branch, that show management which services were deleted or cancelled in FONET and why it matters.",
+        "tags": ["Oracle", "PostgreSQL", "Python", "SMTP"],
+        "icon": "mail"
+      },
+      {
+        "title": "Bots → Airflow",
+        "description": "Moving the scheduled report bots off systemd and into Airflow DAGs on an Ubuntu server, with an alert whenever a job fails. The code is versioned on GitHub.",
+        "tags": ["Airflow", "Ubuntu", "GitHub"],
+        "icon": "dag"
+      },
+      {
+        "title": "Clinic MS ↔ FONET reconciliation",
+        "description": "Comparing daily financial exports between two clinic systems so the numbers agree before anyone reports them.",
+        "tags": ["SQL", "Python", "Excel"],
+        "icon": "scale"
+      },
+      {
+        "title": "Tələbnamə",
+        "description": "An internal request system for BMP, with category-specific dynamic forms, request tracking and an analytics dashboard.",
+        "tags": ["React", "Dashboards"],
+        "icon": "form"
+      },
+      {
+        "title": "QueryForge",
+        "description": "A database query and visualisation platform that works against both PostgreSQL and Oracle.",
+        "tags": ["FastAPI", "React", "PostgreSQL", "Oracle"],
+        "icon": "chart"
+      },
+      {
+        "title": "LiftSmart",
+        "description": "A gym-planner web app that builds your program from your gym's own equipment, with nutrition, templates and friends.",
+        "tags": ["PWA", "Web app"],
+        "icon": "bell"
+      }
+    ]
+  },
+  "path": {
+    "heading": "The path so far",
+    "frames": [
+      {
+        "year": "2019",
+        "title": "BSc, ASOIU",
+        "body": "Azerbaijan State Oil and Industry University, 2019–2023."
+      },
+      {
+        "year": "2023",
+        "title": "MSc, AzTU",
+        "body": "Master's studies at Azerbaijan Technical University, still in progress."
+      },
+      {
+        "year": "2024",
+        "title": "Programmer, Baku Medical Plaza",
+        "body": "Started automating reports with Telegram bots."
+      },
+      {
+        "year": "2025",
+        "title": "ERP Project Manager, BMP",
+        "body": "Led the ERP work alongside programming until March 2026."
+      },
+      {
+        "year": "2026",
+        "title": "Head of Analytics & Reporting",
+        "body": "NETRO1SOFT, Baku. In charge of audit reports, pipelines and the people who read them."
+      }
+    ]
+  },
+  "contact": {
+    "headingLines": ["The next", "report."],
+    "body": "I'm looking for audit, analytics and automation work where messy operational data needs to become something people can act on. Let's talk about yours.",
+    "email": "",
+    "emailLabel": "Email",
+    "linkedinLabel": "LinkedIn",
+    "linkedinDisplay": "linkedin.com/in/nuran-hasanov-874867209",
+    "linkedinHref": "https://linkedin.com/in/nuran-hasanov-874867209",
+    "githubLabel": "GitHub",
+    "githubDisplay": "github.com/nrnhh",
+    "githubHref": "https://github.com/nrnhh",
+    "footLeft": "Baku, Azerbaijan · Azerbaijani, English, Turkish, some Russian",
+    "footRight": "© 2026 Nuran Hasanov"
+  }
+}

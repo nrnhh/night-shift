@@ -1,0 +1,106 @@
+#pour {
+  background: #0d0a0a;
+  color: #f3eee4;
+  padding: 110px max(5vw, 16px) 80px;
+}
+
+.scr {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scr path {
+  stroke: #f3eee4;
+  stroke-width: 1.4;
+  opacity: 0.5;
+}
+
+.pour-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: 4vw;
+  align-items: center;
+}
+
+#pour h2 {
+  font-size: clamp(36px, 5vw, 64px);
+}
+
+#pour p {
+  color: #d9cfc5;
+  max-width: 40ch;
+}
+
+.stage {
+  position: relative;
+  background: var(--red);
+  border: 3px solid #f3eee4;
+  box-shadow: 8px 8px 0 #f3eee4;
+  aspect-ratio: 8 / 5;
+}
+
+.stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#holdBtn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  border: 0;
+  -webkit-user-select: none;
+}
+
+#holdBtn:focus-visible {
+  outline: 3px solid #f3eee4;
+  outline-offset: 4px;
+}
+
+#meter {
+  height: 10px;
+  border: 2px solid #f3eee4;
+  margin: 18px 0 8px;
+  max-width: 340px;
+}
+
+#meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--cyan);
+}
+
+#served {
+  font: italic 700 22px/1.2 "Bodoni Moda", serif;
+  color: #f3eee4;
+  min-height: 1.3em;
+}
+
+#again {
+  background: none;
+  border: 2px solid #f3eee4;
+  color: #f3eee4;
+  font: 700 14px "Archivo Narrow", sans-serif;
+  padding: 10px 14px;
+  min-height: 44px;
+  cursor: pointer;
+  visibility: hidden;
+}
+
+@media (max-width: 800px) {
+  .pour-wrap {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Nuran Həsənov — Gecə növbəsi",
+    "description": "Nuran Həsənov — NETRO1SOFT (Bakı) şirkətində Analitika və Hesabatlılıq şöbəsinin rəhbəri. Xəstəxana verilənlər bazalarını vaxtında çatan hesabatlara çevirirəm."
+  },
+  "nav": {
+    "logoAria": "Nuran Həsənov, yuxarı qayıt",
+    "sectionsAria": "Bölmələr",
+    "experience": "Təcrübə",
+    "work": "İşlər",
+    "path": "Yol",
+    "contact": "Əlaqə"
+  },
+  "hero": {
+    "sectionAria": "Açılış səhnəsi",
+    "reveal": "Hər yerdə xam məlumat var. Kimsə ona məna verməlidir.",
+    "puckLines": ["BAS", "VƏ", "ÇƏK"],
+    "puckAria": "Səhnəyə mürəkkəb sıçratmaq üçün sürükləyin",
+    "tag": "Gecə növbəsi · illüstrasiyalı portfel",
+    "name": "Nuran Həsənov",
+    "subtitle": "NETRO1SOFT, Bakı — Analitika və Hesabatlılıq rəhbəri. Xəstəxana bazalarını özü vaxtında çatan hesabatlara çevirirəm.",
+    "cue": "Aşağı sürüşdür ↓"
+  },
+  "before": {
+    "sectionAria": "Avtomatlaşdırmadan əvvəl",
+    "heading": "Hər səhər əllə.",
+    "lead": "Botlardan əvvəl hesabatlar klinika sistemindən çıxarılır, cədvəllərdə üzləşdirilir və hər filial üçün bir-bir poçtla göndərilirdi. Bu həm ləng idi, həm səhvə açıq idi, həm də problemlər yalnız baş verəndən sonra görünürdü.",
+    "steps": ["İxrac et", "Köçür", "Üzləşdir", "Formatla", "Göndər", "Təkrarla"]
+  },
+  "pour": {
+    "sectionAria": "İnteraktiv: sorğunu süz",
+    "heading": "Sorğunu süz.",
+    "lead": "FONET-in Oracle və PostgreSQL bazalarına yazılmış SQL sorğuları Python ilə formalaşdırılır və heç kim istəmədən hazır olur. Düyməni basılı saxla və hesabatın hazırlanmasını izlə.",
+    "holdLines": ["SÜZMƏK", "ÜÇÜN", "BAS"],
+    "holdAria": "Süzmək üçün basılı saxlayın",
+    "pouring": "Süzülür…",
+    "keepHolding": "Qədəhi doldurmaq üçün basılı saxlayın.",
+    "served": "Hesabat hazırdır, düz 08:00-da.",
+    "again": "Yenidən süz"
+  },
+  "after": {
+    "sectionAria": "Avtomatlaşdırmadan sonra",
+    "heading": "İndi hesabatlar özü uçur.",
+    "envelopes": ["Rəhbərlik", "Maliyyə", "Filiallar"],
+    "lines": [
+      {
+        "title": "Cədvəl üzrə",
+        "body": "Telegram botları və e-poçt hesabatları iş günü başlamazdan əvvəl çatır."
+      },
+      {
+        "title": "Problemdən qabaq",
+        "body": "Silinmiş və ləğv edilmiş xidmətlər üzrə risk hesabatları uyğunsuzluqları vaxtında tutur."
+      },
+      {
+        "title": "Log güdməyə ehtiyac yoxdur",
+        "body": "Tapşırıqlar Airflow DAG-ları kimi işləyir və xəta olan anda xəbərdarlıq göndərir."
+      }
+    ]
+  },
+  "work": {
+    "heading": "İş qovluqları",
+    "sub": "Bunların əksəriyyəti hər gün Baku Medical Plaza-da, FONET klinika sistemi və onun bazaları üzərində işləyir.",
+    "items": [
+      {
+        "title": "Silinmiş xidmətlər üzrə risk hesabatları",
+        "description": "Hər filial üçün gündəlik e-poçt botları rəhbərliyə FONET-də hansı xidmətlərin silindiyini və səbəbini göstərir.",
+        "tags": ["Oracle", "PostgreSQL", "Python", "SMTP"],
+        "icon": "mail"
+      },
+      {
+        "title": "Botlar → Airflow",
+        "description": "Planlaşdırılmış hesabat botlarının Airflow DAG-larına keçirilməsi və xəta zamanı dərhal xəbərdarlıq.",
+        "tags": ["Airflow", "Ubuntu", "GitHub"],
+        "icon": "dag"
+      },
+      {
+        "title": "Clinic MS ↔ FONET üzləşdirməsi",
+        "description": "İki klinika sistemi arasında gündəlik maliyyə ixraclarının müqayisəsi.",
+        "tags": ["SQL", "Python", "Excel"],
+        "icon": "scale"
+      },
+      {
+        "title": "Tələbnamə",
+        "description": "Baku Medical Plaza üçün kateqoriyaya uyğun dinamik formalı daxili sorğu sistemi və analitika paneli.",
+        "tags": ["React", "Dashboards"],
+        "icon": "form"
+      },
+      {
+        "title": "QueryForge",
+        "description": "Həm PostgreSQL, həm də Oracle ilə işləyən sorğu və vizuallaşdırma platforması.",
+        "tags": ["FastAPI", "React", "PostgreSQL", "Oracle"],
+        "icon": "chart"
+      },
+      {
+        "title": "LiftSmart",
+        "description": "Zalınızın avadanlıqlarına uyğun məşq proqramı quran PWA tətbiqi.",
+        "tags": ["PWA", "Web app"],
+        "icon": "bell"
+      }
+    ]
+  },
+  "path": {
+    "heading": "İndiyə qədərki yol",
+    "frames": [
+      {
+        "year": "2019",
+        "title": "Bakalavr, ADNSU",
+        "body": "Azərbaycan Dövlət Neft və Sənaye Universiteti, 2019–2023."
+      },
+      {
+        "year": "2023",
+        "title": "Magistratura, AzTU",
+        "body": "Azərbaycan Texniki Universitetində magistr təhsili, davam edir."
+      },
+      {
+        "year": "2024",
+        "title": "Proqramçı, Baku Medical Plaza",
+        "body": "01.2024–03.2026. Telegram botları ilə hesabatların avtomatlaşdırılmasına başladım."
+      },
+      {
+        "year": "2025",
+        "title": "ERP Layihə Meneceri, BMP",
+        "body": "05.2025–03.2026. Proqramlaşdırma ilə yanaşı ERP işlərinə rəhbərlik etdim."
+      },
+      {
+        "year": "2026",
+        "title": "Analitika və Hesabatlılıq rəhbəri",
+        "body": "03.2026-dan NETRO1SOFT, Bakı. Audit hesabatları, boru kəmərləri və onları oxuyan komandalar."
+      }
+    ]
+  },
+  "contact": {
+    "headingLines": ["Növbəti", "hesabat."],
+    "body": "Qarışıq əməliyyat məlumatlarının qərar verilə bilən nəticələrə çevrilməsi lazım olan audit, analitika və avtomatlaşdırma işləri ilə maraqlanıram. Gəlin danışaq.",
+    "email": "",
+    "emailLabel": "E-poçt",
+    "linkedinLabel": "LinkedIn",
+    "linkedinDisplay": "linkedin.com/in/nuran-hasanov-874867209",
+    "linkedinHref": "https://linkedin.com/in/nuran-hasanov-874867209",
+    "githubLabel": "GitHub",
+    "githubDisplay": "github.com/nrnhh",
+    "githubHref": "https://github.com/nrnhh",
+    "footLeft": "Bakı, Azərbaycan · Azərbaycan, İngilis, Türk, bir qədər Rus dili",
+    "footRight": "© 2026 Nuran Həsənov"
+  }
+}

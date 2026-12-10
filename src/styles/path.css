@@ -1,0 +1,74 @@
+#path {
+  background: #0d0a0a;
+  color: #f3eee4;
+  padding: 100px 0 60px;
+}
+
+#path h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  padding: 0 max(5vw, 16px);
+  margin-bottom: 30px;
+}
+
+.strip {
+  display: flex;
+  gap: 28px;
+  padding: 0 max(5vw, 16px) 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.html-gsap .strip {
+  overflow: visible;
+  width: max-content;
+}
+
+.frame {
+  flex: none;
+  width: min(78vw, 420px);
+  scroll-snap-align: start;
+  border: 3px solid #f3eee4;
+  background: var(--red);
+  box-shadow: 8px 8px 0 #f3eee4;
+  padding: 24px;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.frame:nth-child(even) {
+  background: #f3eee4;
+  color: #0d0a0a;
+  box-shadow: 8px 8px 0 var(--red);
+}
+
+.frame .yr {
+  font: italic 900 clamp(56px, 8vw, 96px)/0.9 "Bodoni Moda", serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.frame h3 {
+  font-size: 28px;
+  margin: 12px 0 6px;
+}
+
+.frame p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cline x1='0' y1='8' x2='8' y2='0' stroke='%230d0a0a' stroke-width='1.5'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
