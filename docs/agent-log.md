@@ -1,3 +1,15 @@
+## 2026-12-10 12:34 — Employer name → NETRONE GROUP (Antigravity)
+- Commit: fix/employer-name squash-merged to main · Deploy: yes, https://nrnhh.github.io/night-shift/
+- Changed:
+  - Replaced `NETRO1SOFT` with `NETRONE GROUP LLC` across EN copy (`src/content/en.json`), `index.html` meta/OG/Twitter descriptions, JSON-LD `worksFor.name`, and the static hero shell.
+  - Replaced `NETRO1SOFT` with `"NETRONE GROUP" MMC` across AZ copy (`src/content/az.json` meta description, hero subtitle, and 2026 path frame).
+  - Regenerated `public/og.png` (1200×630) via `scripts/og.ts` and verified 390px/1440px hero & 2026 frame screenshots in both EN and AZ.
+  - Stabilized WebKit pour test in `tests/e2e/smoke.spec.ts` using `.hover()`.
+- Migrations/functions: none
+- Tests: unit 8/8 / e2e 45/45 (desktop Chromium, iPhone 15 WebKit, Pixel 7 Chromium) + live smoke EN/AZ, all green
+- Owner action needed: none
+- Known issues / follow-ups: none
+
 ## 2026-12-10 12:19 — Night Shift polish + Pages release (Antigravity)
 - Commit: feat/polish squash-merged to main · Deploy: yes, https://nrnhh.github.io/night-shift/
 - Changed:
