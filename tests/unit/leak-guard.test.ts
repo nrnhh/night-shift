@@ -26,6 +26,7 @@ const FORBIDDEN: Array<{ name: string; re: RegExp }> = [
   { name: 'server path /usr/local', re: /\/usr\/local/i },
   { name: 'internal env/host name', re: /\b(?:bot_env|airflow-prod|prod-server)\b/i },
   { name: 'FONET schema prefix', re: /\b(?:YTK_|FONETLOG|H_HASTA|H_ISLEM|VZN_|LOG_H_|RIS_RAPOR|STOK_)/ },
+  { name: 'FONET vendor name', re: /fonet/i },
   { name: 'secret/credential term', re: /\b(?:chat_id|token|password|secret)\b/i },
   { name: 'AI mention', re: /\b(?:claude|chatgpt|openai|anthropic|gemini|llm)\b/i },
 ];
