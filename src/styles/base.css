@@ -70,6 +70,26 @@ a {
   top: -1px;
 }
 
+.glyph-probe {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+  font-size: 32px;
+}
+
+.glyph-probe-display {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-weight: 900;
+}
+
+.glyph-probe-body {
+  font-family: "Archivo Narrow", Arial, sans-serif;
+  font-weight: 700;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;

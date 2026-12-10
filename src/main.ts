@@ -27,7 +27,7 @@ import './styles/contact.css';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import defsRaw from './art/defs.svg?raw';
 import { clearNode, el, parseStaticSvg } from './dom';
-import { getContent } from './i18n';
+import { detectInitialLang, getContent, saveLang, type Lang } from './i18n';
 import * as afterScene from './scenes/after';
 import * as beforeScene from './scenes/before';
 import * as contactScene from './scenes/contact';
@@ -37,16 +37,30 @@ import * as pourScene from './scenes/pour';
 import * as workScene from './scenes/work';
 
 const scenes = [heroScene, beforeScene, pourScene, afterScene, workScene, pathScene, contactScene];
+const AZ_GLYPHS = 'Ə ə Ğ ğ I ı İ i Ö ö Ü ü Ç ç Ş ş';
 
-function mount(): void {
+let currentLang: Lang = detectInitialLang();
+
+function updateMeta(lang: Lang, title: string, description: string): void {
+  document.documentElement.lang = lang;
+  document.title = title;
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) {
+    desc.setAttribute('content', description);
+  }
+}
+
+function mount(lang: Lang): void {
+  currentLang = lang;
   const app = document.getElementById('app');
   if (!app) return;
 
   scenes.forEach((s) => s.destroy());
+  ScrollTrigger.getAll().forEach((st) => st.kill());
   clearNode(app);
 
-  const content = getContent('en');
-  document.title = content.meta.title;
+  const content = getContent(lang);
+  updateMeta(lang, content.meta.title, content.meta.description);
 
   app.appendChild(parseStaticSvg(defsRaw));
 
@@ -59,6 +73,24 @@ function mount(): void {
     el('a', { href: '#path' }, content.nav.path),
     el('a', { href: '#contact' }, content.nav.contact),
   );
+
+  const langBtn = el('button', {
+    type: 'button',
+    class: 'lang-toggle',
+    id: 'langToggle',
+    'aria-label': lang === 'en' ? 'Switch language to Azerbaijani' : 'Dili İngiliscəyə dəyiş',
+  });
+  const enSpan = el('span', { class: lang === 'en' ? 'active' : '' }, 'EN');
+  const sep = document.createTextNode('·');
+  const azSpan = el('span', { class: lang === 'az' ? 'active' : '' }, 'AZ');
+  langBtn.append(enSpan, sep, azSpan);
+  langBtn.addEventListener('click', () => {
+    const next: Lang = currentLang === 'en' ? 'az' : 'en';
+    saveLang(next);
+    mount(next);
+  });
+  nav.appendChild(langBtn);
+
   header.append(logo, nav);
   app.appendChild(header);
 
@@ -70,6 +102,11 @@ function mount(): void {
   });
   app.appendChild(main);
 
+  // Hidden glyph probe for Azerbaijani diacritics verification
+  const probeDisplay = el('span', { class: 'glyph-probe glyph-probe-display', 'aria-hidden': 'true' }, AZ_GLYPHS);
+  const probeBody = el('span', { class: 'glyph-probe glyph-probe-body', 'aria-hidden': 'true' }, AZ_GLYPHS);
+  app.append(probeDisplay, probeBody);
+
   scenes.forEach((scene, i) => scene.init(slots[i], content));
 
   if (document.fonts && document.fonts.ready) {
@@ -79,4 +116,4 @@ function mount(): void {
   }
 }
 
-mount();
+mount(currentLang);
