@@ -6,11 +6,18 @@
 }
 
 #grain,
-#splat {
+#splat,
+.hero-portrait {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.hero-portrait {
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.42;
 }
 
 #grain path,

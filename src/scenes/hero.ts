@@ -64,6 +64,33 @@ export function init(root: HTMLElement, content: SiteContent): void {
   buildGrain(grain);
 
   const canvas = el('canvas', { id: 'splat', 'aria-hidden': 'true' });
+
+  const portraitLayer = __HAS_PORTRAIT__
+    ? (() => {
+        const svg = svgEl('svg', {
+          class: 'hero-portrait',
+          viewBox: '0 0 1000 700',
+          preserveAspectRatio: 'xMidYMid slice',
+          'aria-hidden': 'true',
+        });
+        const img = svgEl('image', {
+          href: `${import.meta.env.BASE_URL}me.jpg`,
+          width: '1000',
+          height: '700',
+          preserveAspectRatio: 'xMidYMid slice',
+          filter: 'url(#duotone-red)',
+        });
+        const halftone = svgEl('rect', {
+          width: '1000',
+          height: '700',
+          fill: 'url(#dots)',
+          opacity: '0.35',
+        });
+        svg.append(img, halftone);
+        return svg;
+      })()
+    : null;
+
   const reveal = el('p', { id: 'reveal' }, content.hero.reveal);
 
   const puck = el('button', {
@@ -85,7 +112,11 @@ export function init(root: HTMLElement, content: SiteContent): void {
 
   const cue = el('span', { class: 'cue' }, content.hero.cue);
 
-  section.append(grain, canvas, reveal, puck, heroCopy, cue);
+  if (portraitLayer) {
+    section.append(grain, portraitLayer, canvas, reveal, puck, heroCopy, cue);
+  } else {
+    section.append(grain, canvas, reveal, puck, heroCopy, cue);
+  }
   root.appendChild(section);
 
   const ctx = canvas.getContext('2d');
