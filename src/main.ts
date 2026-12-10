@@ -64,6 +64,9 @@ function mount(lang: Lang): void {
 
   app.appendChild(parseStaticSvg(defsRaw));
 
+  const skipLink = el('a', { class: 'skip-link', href: '#work' }, content.nav.skipToWork);
+  app.appendChild(skipLink);
+
   const header = el('header', { class: 'nav' });
   const logo = el('a', { class: 'logo', href: '#top', 'aria-label': content.nav.logoAria }, 'N.H.');
   const nav = el('nav', { class: 'menu', 'aria-label': content.nav.sectionsAria });
@@ -87,6 +90,7 @@ function mount(lang: Lang): void {
       window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
     });
   };
+  wireAnchor(skipLink);
   wireAnchor(logo);
   nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(wireAnchor);
 

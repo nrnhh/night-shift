@@ -27,6 +27,32 @@ a {
   color: inherit;
 }
 
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -100px;
+  z-index: 40;
+  background: #0d0a0a;
+  color: #f3eee4;
+  border: 2px solid #f3eee4;
+  box-shadow: 4px 4px 0 var(--red);
+  padding: 10px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font: 700 15px/1 "Archivo Narrow", sans-serif;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
 .svg-defs {
   position: absolute;
   width: 0;
