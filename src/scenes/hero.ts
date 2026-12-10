@@ -1,4 +1,5 @@
-import { clearNode, el, seededRandom, svgEl } from '../dom';
+import heroHandRaw from '../art/hero-hand.svg?raw';
+import { clearNode, el, parseStaticSvg, seededRandom, svgEl } from '../dom';
 import type { SiteContent } from '../i18n';
 
 let cleanup: (() => void) | null = null;
@@ -75,6 +76,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
     if (idx > 0) puck.appendChild(document.createElement('br'));
     puck.appendChild(document.createTextNode(line));
   });
+  puck.appendChild(parseStaticSvg(heroHandRaw));
 
   const heroCopy = el('div', { class: 'hero-copy' });
   heroCopy.appendChild(el('span', { class: 'tag' }, content.hero.tag));

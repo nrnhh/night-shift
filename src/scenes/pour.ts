@@ -1,4 +1,5 @@
 import pourStageRaw from '../art/pour-stage.svg?raw';
+import { createTornEdge } from '../art/torn';
 import { clearNode, el, parseStaticSvg, seededRandom, svgEl } from '../dom';
 import type { SiteContent } from '../i18n';
 
@@ -61,7 +62,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
   stage.append(stageSvg, holdBtn);
 
   wrap.append(left, stage);
-  section.append(scr, wrap);
+  section.append(createTornEdge('var(--paper)', 1202), scr, wrap);
   root.appendChild(section);
 
   const bottle = stageSvg.querySelector('#bottle') as SVGGElement | null;

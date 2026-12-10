@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import afterFlightRaw from '../art/after-flight.svg?raw';
+import { createTornEdge } from '../art/torn';
 import { clearNode, el, parseStaticSvg, seededRandom, svgEl } from '../dom';
 import type { SiteContent } from '../i18n';
 
@@ -54,7 +55,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
   });
 
   flight.append(svg, ul);
-  section.append(scr, heading, flight);
+  section.append(createTornEdge('#0d0a0a', 1303), scr, heading, flight);
   root.appendChild(section);
 
   const planes = [...svg.querySelectorAll<SVGUseElement>('#planes .pl')];

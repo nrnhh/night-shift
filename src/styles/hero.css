@@ -62,9 +62,21 @@
   touch-action: none;
   cursor: grab;
   user-select: none;
+  -webkit-user-select: none;
   border: 0;
   padding: 0;
+  overflow: visible;
   animation: bob 2.4s ease-in-out infinite;
+}
+
+.puck-hand {
+  position: absolute;
+  left: 34px;
+  top: 32px;
+  width: 96px;
+  height: 82px;
+  pointer-events: none;
+  z-index: -1;
 }
 
 #puck:active {

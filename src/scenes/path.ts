@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { createTornEdge } from '../art/torn';
 import { clearNode, el } from '../dom';
 import type { SiteContent } from '../i18n';
 
@@ -15,6 +16,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
     'aria-labelledby': 'pathT',
   });
 
+  section.appendChild(createTornEdge('var(--paper)', 1505));
   section.appendChild(el('h2', { id: 'pathT' }, content.path.heading));
   const strip = el('div', { class: 'strip', id: 'strip' });
 

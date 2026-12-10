@@ -1,0 +1,17 @@
+<svg class="puck-hand ink" viewBox="0 0 140 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#0d0a0a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cuff & wrist emerging from bottom-right -->
+    <path d="M96 118 L138 118 L138 78 L108 68 Z" fill="#0d0a0a"/>
+    <path d="M104 74 L132 82 M101 88 L132 96" stroke="#f3eee4" stroke-width="2"/>
+    <!-- palm & back of hand -->
+    <path d="M108 68 C96 58 84 52 72 48 C62 45 56 54 62 63 C54 66 54 76 64 81 C60 88 66 96 76 96 C78 104 88 108 98 102 L108 68 Z" fill="#f3eee4"/>
+    <path d="M108 68 C96 58 84 52 72 48 C62 45 56 54 62 63 C54 66 54 76 64 81 C60 88 66 96 76 96 C78 104 88 108 98 102 Z" fill="url(#hatch)" opacity=".35" stroke="none"/>
+    <!-- thumb pinching the sticker rim -->
+    <path d="M84 54 C76 42 64 32 52 34 C44 35 43 44 50 49 C58 54 68 57 76 62" fill="#f3eee4"/>
+    <!-- index & middle finger tips wrapping over -->
+    <path d="M62 63 L48 64 C42 64 41 72 48 74 L64 76" fill="#f3eee4"/>
+    <path d="M64 81 L54 83 C49 84 50 91 56 92 L74 92" fill="#f3eee4"/>
+    <!-- knuckle creases -->
+    <path d="M86 68 Q92 73 90 80 M78 76 Q83 80 82 86" fill="none" stroke-width="2"/>
+  </g>
+</svg>

@@ -6,6 +6,7 @@ import iconDag from '../art/icon-dag.svg?raw';
 import iconForm from '../art/icon-form.svg?raw';
 import iconMail from '../art/icon-mail.svg?raw';
 import iconScale from '../art/icon-scale.svg?raw';
+import { createTornEdge } from '../art/torn';
 import { clearNode, el, parseStaticSvg, seededRandom } from '../dom';
 import type { SiteContent } from '../i18n';
 
@@ -51,7 +52,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
   });
 
   inner.appendChild(grid);
-  section.appendChild(inner);
+  section.append(createTornEdge('var(--deep)', 1404), inner);
   root.appendChild(section);
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

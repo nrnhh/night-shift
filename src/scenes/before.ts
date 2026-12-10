@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import beforeDeskRaw from '../art/before-desk.svg?raw';
+import { createTornEdge } from '../art/torn';
 import { clearNode, el, parseStaticSvg, seededRandom } from '../dom';
 import type { SiteContent } from '../i18n';
 
@@ -31,7 +32,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
   const desk = el('div', { class: 'desk', id: 'desk' });
   desk.appendChild(parseStaticSvg(beforeDeskRaw));
 
-  section.append(copyCol, desk);
+  section.append(createTornEdge('var(--red)', 1101), copyCol, desk);
   root.appendChild(section);
 
   const rand = seededRandom(202);
