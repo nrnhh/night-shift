@@ -74,6 +74,22 @@ function mount(lang: Lang): void {
     el('a', { href: '#contact' }, content.nav.contact),
   );
 
+  const wireAnchor = (link: HTMLAnchorElement) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      const target = document.querySelector<HTMLElement>(href);
+      if (!target) return;
+      e.preventDefault();
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const st = ScrollTrigger.getAll().find((t) => t.trigger === target);
+      const top = st ? st.start : target.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  };
+  wireAnchor(logo);
+  nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(wireAnchor);
+
   const langBtn = el('button', {
     type: 'button',
     class: 'lang-toggle',

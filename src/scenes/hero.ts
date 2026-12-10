@@ -4,6 +4,12 @@ import type { SiteContent } from '../i18n';
 
 let cleanup: (() => void) | null = null;
 
+interface SplashRecord {
+  rx: number;
+  ry: number;
+  seed: number;
+}
+
 function buildGrain(svg: SVGSVGElement): void {
   clearNode(svg);
   const rand = seededRandom(101);
@@ -48,6 +54,8 @@ export function init(root: HTMLElement, content: SiteContent): void {
   destroy();
   clearNode(root);
 
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const section = el('section', {
     id: 'top',
     class: 'scene',
@@ -91,7 +99,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
       })()
     : null;
 
-  const reveal = el('p', { id: 'reveal' }, content.hero.reveal);
+  const reveal = el('p', { id: 'reveal', class: reduce ? 'on' : '' }, content.hero.reveal);
 
   const puck = el('button', {
     id: 'puck',
@@ -120,21 +128,16 @@ export function init(root: HTMLElement, content: SiteContent): void {
   root.appendChild(section);
 
   const ctx = canvas.getContext('2d');
-  const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+  const splashes: SplashRecord[] = [];
+  let splashSeedCounter = 9001;
+  let movedManually = false;
 
-  const size = () => {
-    const r = section.getBoundingClientRect();
-    const d = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(1, Math.floor(r.width * d));
-    canvas.height = Math.max(1, Math.floor(r.height * d));
-    ctx?.setTransform(d, 0, 0, d, 0, 0);
-  };
-  size();
-  const ro = new ResizeObserver(size);
-  ro.observe(section);
-
-  const splash = (x: number, y: number) => {
+  const drawSplash = (rec: SplashRecord, width: number, height: number) => {
     if (!ctx) return;
+    const x = rec.rx * width;
+    const y = rec.ry * height;
+    const rand = seededRandom(rec.seed);
+    const rnd = (a: number, b: number) => a + rand() * (b - a);
     const R = rnd(14, 34);
     ctx.fillStyle = '#ff2b2b';
     ctx.strokeStyle = '#3d0306';
@@ -155,18 +158,58 @@ export function init(root: HTMLElement, content: SiteContent): void {
       const d = R * rnd(1.2, 2.4);
       blob(x + Math.cos(a) * d, y + Math.sin(a) * d, rnd(2, R * 0.35));
     }
-    if (Math.random() < 0.4) {
+    if (rand() < 0.4) {
       ctx.fillRect(x - 2, y, 4, rnd(20, 70));
     }
+  };
+
+  const clampPuck = (w: number, h: number) => {
+    if (!movedManually) return;
+    const curL = parseFloat(puck.style.left || '0');
+    const curT = parseFloat(puck.style.top || '60');
+    const nx = Math.max(0, Math.min(Math.max(0, w - 78), curL));
+    const ny = Math.max(60, Math.min(Math.max(60, h - 78), curT));
+    puck.style.left = `${nx}px`;
+    puck.style.top = `${ny}px`;
+  };
+
+  const sizeAndRedraw = () => {
+    const r = section.getBoundingClientRect();
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(r.width * d));
+    canvas.height = Math.max(1, Math.floor(r.height * d));
+    ctx?.setTransform(d, 0, 0, d, 0, 0);
+    ctx?.clearRect(0, 0, r.width, r.height);
+    for (const rec of splashes) {
+      drawSplash(rec, r.width, r.height);
+    }
+    clampPuck(r.width, r.height);
+  };
+  sizeAndRedraw();
+  const ro = new ResizeObserver(sizeAndRedraw);
+  ro.observe(section);
+
+  const addSplash = (x: number, y: number) => {
+    const r = section.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return;
+    const rec: SplashRecord = {
+      rx: x / r.width,
+      ry: y / r.height,
+      seed: splashSeedCounter++,
+    };
+    splashes.push(rec);
+    drawSplash(rec, r.width, r.height);
   };
 
   let drag: { dx: number; dy: number; lx: number; ly: number } | null = null;
   let trail = 0;
 
   const onPointerDown = (e: PointerEvent) => {
+    e.preventDefault();
     const r = puck.getBoundingClientRect();
     const h = section.getBoundingClientRect();
     drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, lx: e.clientX, ly: e.clientY };
+    movedManually = true;
     puck.setPointerCapture(e.pointerId);
     puck.style.left = `${r.left - h.left}px`;
     puck.style.top = `${r.top - h.top}px`;
@@ -174,6 +217,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
 
   const onPointerMove = (e: PointerEvent) => {
     if (!drag) return;
+    e.preventDefault();
     const h = section.getBoundingClientRect();
     const x = Math.max(0, Math.min(h.width - 78, e.clientX - h.left - drag.dx));
     const y = Math.max(60, Math.min(h.height - 78, e.clientY - h.top - drag.dy));
@@ -181,7 +225,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
     puck.style.top = `${y}px`;
     const m = Math.hypot(e.clientX - drag.lx, e.clientY - drag.ly);
     if (m > 26) {
-      splash(x + 39, y + 39);
+      addSplash(x + 39, y + 39);
       drag.lx = e.clientX;
       drag.ly = e.clientY;
       trail += m;
@@ -197,18 +241,25 @@ export function init(root: HTMLElement, content: SiteContent): void {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       const h = section.getBoundingClientRect();
+      const rand = seededRandom(splashSeedCounter);
       for (let i = 0; i < 5; i++) {
-        splash(rnd(40, Math.max(80, h.width - 40)), rnd(80, Math.max(120, h.height * 0.6)));
+        addSplash(
+          40 + rand() * Math.max(40, h.width - 80),
+          80 + rand() * Math.max(40, h.height * 0.5),
+        );
       }
       reveal.classList.add('on');
     }
   };
+
+  const onContext = (e: Event) => e.preventDefault();
 
   puck.addEventListener('pointerdown', onPointerDown);
   puck.addEventListener('pointermove', onPointerMove);
   puck.addEventListener('pointerup', endDrag);
   puck.addEventListener('pointercancel', endDrag);
   puck.addEventListener('keydown', onKeyDown);
+  puck.addEventListener('contextmenu', onContext);
 
   cleanup = () => {
     ro.disconnect();
@@ -217,6 +268,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
     puck.removeEventListener('pointerup', endDrag);
     puck.removeEventListener('pointercancel', endDrag);
     puck.removeEventListener('keydown', onKeyDown);
+    puck.removeEventListener('contextmenu', onContext);
   };
 }
 

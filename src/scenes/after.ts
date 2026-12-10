@@ -21,6 +21,9 @@ export function init(root: HTMLElement, content: SiteContent): void {
   destroy();
   clearNode(root);
 
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isPhone = window.matchMedia('(max-width: 700px)').matches;
+
   const section = el('section', {
     id: 'after',
     class: 'scene',
@@ -60,6 +63,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
 
   const planes = [...svg.querySelectorAll<SVGUseElement>('#planes .pl')];
   const routes = ['#r1', '#r2', '#r3'].map((sel) => svg.querySelector<SVGPathElement>(sel));
+  const envs = [0, 1, 2].map((idx) => svg.querySelector<SVGGElement>(`[data-env="${idx}"]`));
 
   const placePlanes = (p: number) => {
     planes.forEach((pl, i) => {
@@ -71,26 +75,39 @@ export function init(root: HTMLElement, content: SiteContent): void {
       const b = r.getPointAtLength(Math.min(L, k * L + 2));
       const deg = Math.atan2(b.y - a.y, b.x - a.x) * 57.3;
       pl.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${deg}) translate(-23 -14)`);
-      pl.style.opacity = k > 0 && k < 1 ? '1' : '0';
+      let opacity = 0;
+      if (k > 0 && k < 0.85) {
+        opacity = Math.min(1, k / 0.1);
+      } else if (k >= 0.85 && k < 1) {
+        opacity = Math.max(0, (1 - k) / 0.15);
+      }
+      pl.style.opacity = opacity.toFixed(2);
+      envs[i]?.classList.toggle('received', k >= 0.9);
       lineEls[i]?.classList.toggle('on', p > i * 0.2 + 0.12);
     });
   };
-  placePlanes(0);
 
   let st: ScrollTrigger | null = null;
-  try {
-    gsap.registerPlugin(ScrollTrigger);
-    st = ScrollTrigger.create({
-      trigger: section,
-      start: 'top top',
-      end: '+=130%',
-      pin: true,
-      scrub: 0.5,
-      onUpdate: (s) => placePlanes(s.progress),
-    });
-  } catch {
+  if (reduce) {
     placePlanes(1);
     lineEls.forEach((l) => l.classList.add('on'));
+    envs.forEach((e) => e?.classList.add('received'));
+  } else {
+    placePlanes(0);
+    try {
+      gsap.registerPlugin(ScrollTrigger);
+      st = ScrollTrigger.create({
+        trigger: section,
+        start: 'top top',
+        end: isPhone ? '+=115%' : '+=130%',
+        pin: true,
+        scrub: 0.5,
+        onUpdate: (s) => placePlanes(s.progress),
+      });
+    } catch {
+      placePlanes(1);
+      lineEls.forEach((l) => l.classList.add('on'));
+    }
   }
 
   cleanup = () => {
