@@ -17,6 +17,10 @@
   color: #f3eee4;
   text-decoration: none;
   mix-blend-mode: difference;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .menu {
@@ -24,10 +28,11 @@
   display: flex;
   gap: 2px;
   background: #f3eee4;
-  padding: 4px;
+  padding: 2px;
   border: 2px solid #0d0a0a;
   box-shadow: 3px 3px 0 #0d0a0a;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  max-width: calc(100vw - 74px);
 }
 
 .menu a,
@@ -67,10 +72,15 @@
 }
 
 @media (max-width: 520px) {
+  .nav {
+    padding: 10px 10px;
+  }
+
   .menu a,
   .lang-toggle {
-    padding: 10px 8px;
-    min-width: 40px;
-    font-size: 13px;
+    padding: 0 7px;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 12px;
   }
 }
