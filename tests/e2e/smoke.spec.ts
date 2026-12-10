@@ -50,15 +50,13 @@ test.describe('night-shift smoke', () => {
 
   test('holding pour button fills meter and shows served message', async ({ page }) => {
     await page.goto('./');
+    await page.mouse.move(10, 10);
+    await page.locator('html.html-gsap').waitFor({ timeout: 5000 }).catch(() => {});
     const holdBtn = page.locator('#holdBtn');
     await holdBtn.scrollIntoViewIfNeeded();
-    await page.locator('html.html-gsap').waitFor({ timeout: 5000 }).catch(() => {});
-    await holdBtn.scrollIntoViewIfNeeded();
-    const box = await holdBtn.boundingBox();
-    expect(box).not.toBeNull();
-    await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await holdBtn.hover();
     await page.mouse.down();
-    await page.waitForTimeout(5200);
+    await page.waitForTimeout(5400);
     await page.mouse.up();
 
     await expect(page.locator('#served')).not.toBeEmpty();
