@@ -1,3 +1,14 @@
+## 2026-12-10 12:53 — Showcase README + GitHub profile README (Antigravity)
+- Commit: docs/readme-showcase squash-merged to main + nrnhh/nrnhh initial main · Deploy: n/a (docs)
+- Changed:
+  - Captured 4 live screenshots (`hero-desktop.png`, `pour-desktop.png`, `case-files-desktop.png`, `hero-mobile.jpg`, all < 400 KB) from https://nrnhh.github.io/night-shift/.
+  - Rebuilt `nrnhh/night-shift` `README.md` with showcase header, 2×2 screenshot grid, stack, verified Lighthouse/test numbers, security summary, and preserved technical docs under `## Development`.
+  - Created public profile repo `nrnhh/nrnhh` with concise ~55-line profile `README.md` linking the portfolio, `airflow-reporting-platform`, `night-shift`, and LinkedIn.
+- Migrations/functions: none
+- Tests: Vitest 8/8 unit green · Lighthouse Mobile 98 / 100 / 100 / 100 (LCP 1.92 s) · zero never-write grep hits in both READMEs
+- Owner action needed: pin repos on the profile (night-shift, airflow-reporting-platform, liftsmart if public)
+- Known issues / follow-ups: none
+
 ## 2026-12-10 12:41 — FONET name removed (Antigravity)
 - Commit: fix/remove-fonet-name squash-merged to main · Deploy: yes, https://nrnhh.github.io/night-shift/
 - Changed:
