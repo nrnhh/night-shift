@@ -52,7 +52,7 @@ test.describe('night-shift smoke', () => {
     await page.goto('./');
     const holdBtn = page.locator('#holdBtn');
     await holdBtn.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
+    await page.locator('html.html-gsap').waitFor({ timeout: 5000 }).catch(() => {});
     await holdBtn.scrollIntoViewIfNeeded();
     const box = await holdBtn.boundingBox();
     expect(box).not.toBeNull();
