@@ -1,0 +1,8 @@
+<svg viewBox="-160 -60 320 120" preserveAspectRatio="xMidYMid meet" class="ink" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#0d0a0a" stroke-width="3.5" fill="#f3eee4">
+    <path d="M-76 0 Q0 -48 76 0 Q0 48 -76 0 Z"/>
+    <circle cx="0" cy="0" r="22" fill="#27b2e8"/>
+    <circle cx="0" cy="0" r="9" fill="#0d0a0a"/>
+    <circle cx="-6" cy="-6" r="3" fill="#f3eee4" stroke="none"/>
+  </g>
+</svg>

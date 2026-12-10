@@ -4,10 +4,50 @@
   padding: 100px 0 60px;
 }
 
-#path h2 {
-  font-size: clamp(36px, 5vw, 64px);
+.path-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
   padding: 0 max(5vw, 16px);
   margin-bottom: 30px;
+}
+
+#path h2 {
+  font-size: clamp(36px, 5vw, 64px);
+}
+
+.strip-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.html-gsap .strip-controls {
+  display: none;
+}
+
+.strip-btn {
+  min-width: 44px;
+  min-height: 44px;
+  background: #f3eee4;
+  color: #0d0a0a;
+  border: 2px solid #f3eee4;
+  box-shadow: 3px 3px 0 var(--red);
+  font: 700 18px/1 "Archivo Narrow", sans-serif;
+  cursor: pointer;
+}
+
+.strip-btn:hover,
+.strip-btn:focus-visible {
+  background: var(--red);
+  color: #f3eee4;
+  outline: 2px solid #f3eee4;
+  outline-offset: 2px;
+}
+
+.strip:focus-visible {
+  outline: 2px solid #f3eee4;
+  outline-offset: 4px;
 }
 
 .strip {

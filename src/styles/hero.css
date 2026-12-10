@@ -6,11 +6,18 @@
 }
 
 #grain,
-#splat {
+#splat,
+.hero-portrait {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.hero-portrait {
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.42;
 }
 
 #grain path,
@@ -62,9 +69,22 @@
   touch-action: none;
   cursor: grab;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   border: 0;
   padding: 0;
+  overflow: visible;
   animation: bob 2.4s ease-in-out infinite;
+}
+
+.puck-hand {
+  position: absolute;
+  left: 34px;
+  top: 32px;
+  width: 96px;
+  height: 82px;
+  pointer-events: none;
+  z-index: -1;
 }
 
 #puck:active {
@@ -116,11 +136,12 @@
 @media (max-width: 600px) {
   #puck {
     left: 58%;
-    top: 22%;
+    top: 40%;
   }
 
   #reveal {
-    top: 12%;
+    top: 11%;
+    max-width: 18ch;
   }
 
   .cue {

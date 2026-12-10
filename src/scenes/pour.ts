@@ -1,4 +1,5 @@
 import pourStageRaw from '../art/pour-stage.svg?raw';
+import { createTornEdge } from '../art/torn';
 import { clearNode, el, parseStaticSvg, seededRandom, svgEl } from '../dom';
 import type { SiteContent } from '../i18n';
 
@@ -8,15 +9,19 @@ function buildScratch(svg: SVGSVGElement, seed: number): void {
   clearNode(svg);
   const rand = seededRandom(seed);
   const rnd = (a: number, b: number) => a + rand() * (b - a);
-  for (let x = 0; x < 1000; x += rnd(3, 9)) {
+  let d = '';
+  for (let x = 0; x < 1000; x += rnd(4, 10)) {
     const h = rnd(40, 600);
-    svg.appendChild(svgEl('path', { d: `M${x.toFixed(1)} 0 V${h.toFixed(0)}` }));
+    d += `M${x.toFixed(0)} 0 V${h.toFixed(0)} `;
   }
+  svg.appendChild(svgEl('path', { d }));
 }
 
 export function init(root: HTMLElement, content: SiteContent): void {
   destroy();
   clearNode(root);
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const section = el('section', {
     id: 'pour',
@@ -61,7 +66,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
   stage.append(stageSvg, holdBtn);
 
   wrap.append(left, stage);
-  section.append(scr, wrap);
+  section.append(createTornEdge('var(--paper)', 1202), scr, wrap);
   root.appendChild(section);
 
   const bottle = stageSvg.querySelector('#bottle') as SVGGElement | null;
@@ -75,16 +80,41 @@ export function init(root: HTMLElement, content: SiteContent): void {
   let last = 0;
   let done = false;
   let rafId = 0;
+  let inView = false;
+
+  const stopLoop = () => {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      last = 0;
+    }
+  };
 
   const tick = (ts: number) => {
-    const dt = Math.min(0.05, (ts - (last || ts)) / 1000);
+    if (!inView) {
+      stopLoop();
+      return;
+    }
+    const dt = Math.min(0.15, (ts - (last || ts)) / 1000);
     last = ts;
-    ang += ((hold && !done ? 105 : 0) - ang) * Math.min(1, dt * (hold ? 4 : 6));
+
+    const targetAng = hold && !done ? 105 : 0;
+    if (reduce) {
+      ang = targetAng;
+    } else {
+      ang += (targetAng - ang) * Math.min(1, dt * (hold ? 4 : 6));
+    }
     bottle?.setAttribute('transform', `translate(380 150) rotate(${ang.toFixed(2)})`);
+
     const pouring = ang > 92 && hold && !done;
     const off = Number(stream?.getAttribute('stroke-dashoffset') ?? '320');
-    const nextOff = Math.max(0, Math.min(320, off + (pouring ? -900 : 900) * dt));
+    const nextOff = reduce
+      ? pouring
+        ? 0
+        : 320
+      : Math.max(0, Math.min(320, off + (pouring ? -900 : 900) * dt));
     stream?.setAttribute('stroke-dashoffset', String(nextOff));
+
     if (pouring && nextOff < 60) {
       fill = Math.min(1, fill + dt * 0.26);
     }
@@ -92,24 +122,55 @@ export function init(root: HTMLElement, content: SiteContent): void {
     liquid?.setAttribute('y', y);
     lh?.setAttribute('y', y);
     meterBar.style.width = `${fill * 100}%`;
+
     if (fill >= 1 && !done) {
       done = true;
       hold = false;
       served.textContent = content.pour.served;
       again.style.visibility = 'visible';
     }
+
+    const idle = !hold && Math.abs(ang) < 0.2 && nextOff >= 320;
+    if (idle) {
+      ang = 0;
+      bottle?.setAttribute('transform', 'translate(380 150) rotate(0)');
+      stopLoop();
+      return;
+    }
     rafId = requestAnimationFrame(tick);
   };
-  rafId = requestAnimationFrame(tick);
+
+  const ensureLoop = () => {
+    if (!rafId && inView) {
+      last = 0;
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      inView = entries.some((entry) => entry.isIntersecting);
+      if (inView) {
+        if (hold || ang > 0.2) ensureLoop();
+      } else {
+        hold = false;
+        stopLoop();
+      }
+    },
+    { threshold: 0.05 },
+  );
+  io.observe(section);
 
   const onStart = (e: Event) => {
     e.preventDefault();
     if (done) return;
+    inView = true;
     hold = true;
     if ('pointerId' in e && typeof (e as PointerEvent).pointerId === 'number') {
       holdBtn.setPointerCapture((e as PointerEvent).pointerId);
     }
     served.textContent = content.pour.pouring;
+    ensureLoop();
   };
 
   const onEnd = () => {
@@ -117,6 +178,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
     if (!done) {
       served.textContent = fill > 0 ? content.pour.keepHolding : '';
     }
+    ensureLoop();
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -138,6 +200,9 @@ export function init(root: HTMLElement, content: SiteContent): void {
     done = false;
     served.textContent = '';
     again.style.visibility = 'hidden';
+    meterBar.style.width = '0%';
+    liquid?.setAttribute('y', '338');
+    lh?.setAttribute('y', '338');
     holdBtn.focus();
   };
 
@@ -151,7 +216,8 @@ export function init(root: HTMLElement, content: SiteContent): void {
   again.addEventListener('click', onAgain);
 
   cleanup = () => {
-    cancelAnimationFrame(rafId);
+    io.disconnect();
+    stopLoop();
     holdBtn.removeEventListener('pointerdown', onStart);
     holdBtn.removeEventListener('pointerup', onEnd);
     holdBtn.removeEventListener('pointercancel', onEnd);

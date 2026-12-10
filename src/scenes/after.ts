@@ -1,7 +1,7 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import afterFlightRaw from '../art/after-flight.svg?raw';
+import { createTornEdge } from '../art/torn';
 import { clearNode, el, parseStaticSvg, seededRandom, svgEl } from '../dom';
+import { loadGsap } from '../gsap-loader';
 import type { SiteContent } from '../i18n';
 
 let cleanup: (() => void) | null = null;
@@ -10,15 +10,20 @@ function buildScratch(svg: SVGSVGElement, seed: number): void {
   clearNode(svg);
   const rand = seededRandom(seed);
   const rnd = (a: number, b: number) => a + rand() * (b - a);
-  for (let x = 0; x < 1000; x += rnd(3, 9)) {
+  let d = '';
+  for (let x = 0; x < 1000; x += rnd(4, 10)) {
     const h = rnd(40, 600);
-    svg.appendChild(svgEl('path', { d: `M${x.toFixed(1)} 0 V${h.toFixed(0)}` }));
+    d += `M${x.toFixed(0)} 0 V${h.toFixed(0)} `;
   }
+  svg.appendChild(svgEl('path', { d }));
 }
 
 export function init(root: HTMLElement, content: SiteContent): void {
   destroy();
   clearNode(root);
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isPhone = window.matchMedia('(max-width: 700px)').matches;
 
   const section = el('section', {
     id: 'after',
@@ -54,11 +59,12 @@ export function init(root: HTMLElement, content: SiteContent): void {
   });
 
   flight.append(svg, ul);
-  section.append(scr, heading, flight);
+  section.append(createTornEdge('#0d0a0a', 1303), scr, heading, flight);
   root.appendChild(section);
 
   const planes = [...svg.querySelectorAll<SVGUseElement>('#planes .pl')];
   const routes = ['#r1', '#r2', '#r3'].map((sel) => svg.querySelector<SVGPathElement>(sel));
+  const envs = [0, 1, 2].map((idx) => svg.querySelector<SVGGElement>(`[data-env="${idx}"]`));
 
   const placePlanes = (p: number) => {
     planes.forEach((pl, i) => {
@@ -70,30 +76,54 @@ export function init(root: HTMLElement, content: SiteContent): void {
       const b = r.getPointAtLength(Math.min(L, k * L + 2));
       const deg = Math.atan2(b.y - a.y, b.x - a.x) * 57.3;
       pl.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${deg}) translate(-23 -14)`);
-      pl.style.opacity = k > 0 && k < 1 ? '1' : '0';
+      let opacity = 0;
+      if (k > 0 && k < 0.85) {
+        opacity = Math.min(1, k / 0.1);
+      } else if (k >= 0.85 && k < 1) {
+        opacity = Math.max(0, (1 - k) / 0.15);
+      }
+      pl.style.opacity = opacity.toFixed(2);
+      envs[i]?.classList.toggle('received', k >= 0.9);
       lineEls[i]?.classList.toggle('on', p > i * 0.2 + 0.12);
     });
   };
-  placePlanes(0);
 
-  let st: ScrollTrigger | null = null;
-  try {
-    gsap.registerPlugin(ScrollTrigger);
-    st = ScrollTrigger.create({
-      trigger: section,
-      start: 'top top',
-      end: '+=130%',
-      pin: true,
-      scrub: 0.5,
-      onUpdate: (s) => placePlanes(s.progress),
+  let cancelled = false;
+  let killSt: (() => void) | null = null;
+
+  if (reduce) {
+    planes.forEach((pl) => {
+      pl.style.opacity = '0';
     });
-  } catch {
-    placePlanes(1);
     lineEls.forEach((l) => l.classList.add('on'));
+    envs.forEach((e) => e?.classList.add('received'));
+  } else {
+    planes.forEach((pl) => {
+      pl.style.opacity = '0';
+    });
+    loadGsap()
+      .then(({ ScrollTrigger }) => {
+        if (cancelled) return;
+        const st = ScrollTrigger.create({
+          trigger: section,
+          start: 'top top',
+          end: isPhone ? '+=115%' : '+=130%',
+          pin: true,
+          scrub: 0.5,
+          onUpdate: (s) => placePlanes(s.progress),
+        });
+        placePlanes(st.progress);
+        killSt = () => st.kill();
+      })
+      .catch(() => {
+        placePlanes(1);
+        lineEls.forEach((l) => l.classList.add('on'));
+      });
   }
 
   cleanup = () => {
-    st?.kill();
+    cancelled = true;
+    killSt?.();
   };
 }
 

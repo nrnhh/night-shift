@@ -6,6 +6,7 @@
   "nav": {
     "logoAria": "Nuran Hasanov, back to top",
     "sectionsAria": "Sections",
+    "skipToWork": "Skip to case files",
     "experience": "Experience",
     "work": "Work",
     "path": "Path",
@@ -59,42 +60,69 @@
   },
   "work": {
     "heading": "Case files",
-    "sub": "Most of these run every day at Baku Medical Plaza, inside the FONET clinic system, its databases and the people who depend on them.",
+    "sub": "Over about two years, I built the reporting, internal-audit and real-time monitoring platform for a 4-branch private hospital group, on top of its hospital information system.",
+    "numbersLabel": "By the numbers",
+    "numbers": [
+      { "value": "16", "label": "always-on monitoring services" },
+      { "value": "12", "label": "scheduled Airflow pipelines" },
+      { "value": "4", "label": "internal web apps" },
+      { "value": "4", "label": "hospital databases (3 Oracle, 1 PostgreSQL)" }
+    ],
+    "securityLabel": "Security by default",
+    "securityLine": "Least-privilege access, Argon2id + TOTP 2FA, hash-chained audit logs, read-only hardened containers, secrets kept out of code.",
     "items": [
       {
-        "title": "Deleted-services risk reports",
-        "description": "Daily email bots, one per branch, that show management which services were deleted or cancelled in FONET and why it matters.",
-        "tags": ["Oracle", "PostgreSQL", "Python", "SMTP"],
-        "icon": "mail"
-      },
-      {
-        "title": "Bots → Airflow",
-        "description": "Moving the scheduled report bots off systemd and into Airflow DAGs on an Ubuntu server, with an alert whenever a job fails. The code is versioned on GitHub.",
-        "tags": ["Airflow", "Ubuntu", "GitHub"],
+        "title": "Reporting & audit platform (Airflow)",
+        "description": "Scheduled risk reports and a weekly management brief arrive on time without manual runs. Failure alerts, silent-failure checks and a watchdog monitor the scheduler itself.",
+        "tags": ["Airflow", "Docker", "PostgreSQL", "Python"],
         "icon": "dag"
       },
       {
-        "title": "Clinic MS ↔ FONET reconciliation",
-        "description": "Comparing daily financial exports between two clinic systems so the numbers agree before anyone reports them.",
-        "tags": ["SQL", "Python", "Excel"],
+        "title": "Real-time risk alerts",
+        "description": "Always-on bots flag service deletions, refunds, cash-outs and discharge cancellations within seconds to minutes. Management sees exceptions while they can still act.",
+        "tags": ["Python", "Telegram Bot API", "SMTP", "Oracle"],
+        "icon": "alert"
+      },
+      {
+        "title": "Employee activity audit",
+        "description": "A near-real-time collector turns operational activity into a live audit dashboard. Leadership views it through a hardened portal with privacy and TV modes.",
+        "tags": ["FastAPI", "React", "Streamlit", "PostgreSQL"],
+        "icon": "eye"
+      },
+      {
+        "title": "Deletion ↔ refund reconciliation",
+        "description": "Every refund is matched automatically to the exact deleted service line across clinic exports. Only new exceptions reach management, cutting out noise.",
+        "tags": ["Python", "pandas", "SQL"],
         "icon": "scale"
       },
       {
-        "title": "Tələbnamə",
-        "description": "An internal request system for BMP, with category-specific dynamic forms, request tracking and an analytics dashboard.",
-        "tags": ["React", "Dashboards"],
-        "icon": "form"
+        "title": "Card investigation bot",
+        "description": "A multi-hour manual audit of a patient card becomes a single bot command. It returns the complete chronological timeline formatted as Excel.",
+        "tags": ["python-telegram-bot", "Oracle SQL"],
+        "icon": "mail"
       },
       {
-        "title": "QueryForge",
-        "description": "A database query and visualisation platform that works against both PostgreSQL and Oracle.",
-        "tags": ["FastAPI", "React", "PostgreSQL", "Oracle"],
+        "title": "Self-service analytics bots",
+        "description": "Managers pull patient volumes, peak hours, doctor statistics and earnings in seconds without waiting for an analyst. Output ships ready to read as PDF or Excel.",
+        "tags": ["Python", "matplotlib", "PDF/Excel"],
         "icon": "chart"
       },
       {
-        "title": "LiftSmart",
-        "description": "A gym-planner web app that builds your program from your gym's own equipment, with nutrition, templates and friends.",
-        "tags": ["PWA", "Web app"],
+        "title": "SQL → PDF report studio",
+        "description": "A read-only SELECT turns directly into a 5-page Azerbaijani leadership PDF. Each report includes short-term forecasts and anomaly alerts.",
+        "tags": ["FastAPI", "WeasyPrint", "statistics/ML"],
+        "icon": "doc"
+      },
+      {
+        "title": "Tələbnamə request portal",
+        "description": "A role-based internal request workflow replaces paper forms and scattered chat messages. Departments track every approval from submission to fulfillment.",
+        "tags": ["Node.js", "Express", "nginx"],
+        "icon": "form"
+      },
+      {
+        "title": "Ironbeat",
+        "description": "An installable gym-planner PWA with a program generator, workout logger and social layer. Built for daily training in 5 languages.",
+        "tags": ["React", "TypeScript", "Supabase"],
         "icon": "bell"
       }
     ]
@@ -115,17 +143,17 @@
       {
         "year": "2024",
         "title": "Programmer, Baku Medical Plaza",
-        "body": "Started automating reports with Telegram bots."
+        "body": "Jan 2024–Mar 2026. Started automating reports with Telegram bots."
       },
       {
         "year": "2025",
         "title": "ERP Project Manager, BMP",
-        "body": "Led the ERP work alongside programming until March 2026."
+        "body": "May 2025–Mar 2026. Led the ERP work alongside programming."
       },
       {
         "year": "2026",
         "title": "Head of Analytics & Reporting",
-        "body": "NETRO1SOFT, Baku. In charge of audit reports, pipelines and the people who read them."
+        "body": "NETRO1SOFT, Baku, since Mar 2026. In charge of audit reports, pipelines and the people who read them."
       }
     ]
   },

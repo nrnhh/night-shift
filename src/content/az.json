@@ -1,11 +1,12 @@
 {
   "meta": {
     "title": "Nuran Həsənov — Gecə növbəsi",
-    "description": "Nuran Həsənov — NETRO1SOFT (Bakı) şirkətində Analitika və Hesabatlılıq şöbəsinin rəhbəri. Xəstəxana verilənlər bazalarını vaxtında çatan hesabatlara çevirirəm."
+    "description": "Nuran Həsənov — NETRO1SOFT (Bakı) şirkətində Analitika və Hesabatlılıq rəhbəri. Xəstəxana verilənlər bazalarını özü vaxtında çatan hesabatlara çevirirəm."
   },
   "nav": {
     "logoAria": "Nuran Həsənov, yuxarı qayıt",
     "sectionsAria": "Bölmələr",
+    "skipToWork": "İş qovluqlarına keç",
     "experience": "Təcrübə",
     "work": "İşlər",
     "path": "Yol",
@@ -59,42 +60,69 @@
   },
   "work": {
     "heading": "İş qovluqları",
-    "sub": "Bunların əksəriyyəti hər gün Baku Medical Plaza-da, FONET klinika sistemi və onun bazaları üzərində işləyir.",
+    "sub": "Təxminən iki il ərzində 4 filiallı özəl xəstəxana qrupu üçün xəstəxana informasiya sistemi üzərində hesabatlılıq, daxili audit və real-vaxt monitorinq platforması qurdum.",
+    "numbersLabel": "Rəqəmlərlə",
+    "numbers": [
+      { "value": "16", "label": "fasiləsiz işləyən monitorinq xidməti" },
+      { "value": "12", "label": "planlaşdırılmış Airflow boru kəməri" },
+      { "value": "4", "label": "daxili veb tətbiq" },
+      { "value": "4", "label": "xəstəxana bazası (3 Oracle, 1 PostgreSQL)" }
+    ],
+    "securityLabel": "Standart olaraq təhlükəsizlik",
+    "securityLine": "Minimum səlahiyyət prinsipi, Argon2id + TOTP 2FA, heş-zəncirli audit jurnalları, yalnız-oxuma rejimli konteynerlər, koddan kənarda saxlanılan məxfi məlumatlar.",
     "items": [
       {
-        "title": "Silinmiş xidmətlər üzrə risk hesabatları",
-        "description": "Hər filial üçün gündəlik e-poçt botları rəhbərliyə FONET-də hansı xidmətlərin silindiyini və səbəbini göstərir.",
-        "tags": ["Oracle", "PostgreSQL", "Python", "SMTP"],
-        "icon": "mail"
-      },
-      {
-        "title": "Botlar → Airflow",
-        "description": "Planlaşdırılmış hesabat botlarının Airflow DAG-larına keçirilməsi və xəta zamanı dərhal xəbərdarlıq.",
-        "tags": ["Airflow", "Ubuntu", "GitHub"],
+        "title": "Hesabatlılıq və audit platforması (Airflow)",
+        "description": "Planlaşdırılmış risk hesabatları və həftəlik rəhbərlik xülasəsi əl müdaxiləsi olmadan vaxtında çatır. Xəta bildirişləri, səssiz dayanma yoxlamaları və gözətçi xidmət planlayıcının özünə nəzarət edir.",
+        "tags": ["Airflow", "Docker", "PostgreSQL", "Python"],
         "icon": "dag"
       },
       {
-        "title": "Clinic MS ↔ FONET üzləşdirməsi",
-        "description": "İki klinika sistemi arasında gündəlik maliyyə ixraclarının müqayisəsi.",
-        "tags": ["SQL", "Python", "Excel"],
+        "title": "Real-vaxt risk xəbərdarlıqları",
+        "description": "Fasiləsiz işləyən botlar xidmət silinmələrini, geri qaytarmaları, kassa çıxarışlarını və çıxış ləğvlərini saniyələr və dəqiqələr içində bildirir. Rəhbərlik istisnaları hələ tədbir görmək mümkün ikən görür.",
+        "tags": ["Python", "Telegram Bot API", "SMTP", "Oracle"],
+        "icon": "alert"
+      },
+      {
+        "title": "Əməkdaş fəaliyyəti auditi",
+        "description": "Real-vaxta yaxın toplayıcı əməliyyat fəaliyyətini canlı audit panelinə çevirir. Rəhbərlik onu məxfilik və TV rejimli qorunan portal vasitəsilə izləyir.",
+        "tags": ["FastAPI", "React", "Streamlit", "PostgreSQL"],
+        "icon": "eye"
+      },
+      {
+        "title": "Silinmə ↔ geri qaytarma üzləşdirməsi",
+        "description": "Hər geri qaytarma avtomatik olaraq dəqiq silinmiş xidmət sətri ilə tutuşdurulur. Rəhbərliyə yalnız yeni uyğunsuzluqlar göndərilir.",
+        "tags": ["Python", "pandas", "SQL"],
         "icon": "scale"
       },
       {
-        "title": "Tələbnamə",
-        "description": "Baku Medical Plaza üçün kateqoriyaya uyğun dinamik formalı daxili sorğu sistemi və analitika paneli.",
-        "tags": ["React", "Dashboards"],
-        "icon": "form"
+        "title": "Kart araşdırma botu",
+        "description": "Pasiyent kartı üzrə saatlarla çəkən əl araşdırması bir bot əmrinə çevrilir. Tam xronoloji tarixçə hazır Excel faylı kimi qaytarılır.",
+        "tags": ["python-telegram-bot", "Oracle SQL"],
+        "icon": "mail"
       },
       {
-        "title": "QueryForge",
-        "description": "Həm PostgreSQL, həm də Oracle ilə işləyən sorğu və vizuallaşdırma platforması.",
-        "tags": ["FastAPI", "React", "PostgreSQL", "Oracle"],
+        "title": "Özünəxidmət analitika botları",
+        "description": "Menecerlər analitiki gözləmədən pasiyent axınını, pik saatları, həkim statistikasını və gəlirləri saniyələr içində alır. Nəticələr PDF və ya Excel kimi göndərilir.",
+        "tags": ["Python", "matplotlib", "PDF/Excel"],
         "icon": "chart"
       },
       {
-        "title": "LiftSmart",
-        "description": "Zalınızın avadanlıqlarına uyğun məşq proqramı quran PWA tətbiqi.",
-        "tags": ["PWA", "Web app"],
+        "title": "SQL → PDF hesabat studiyası",
+        "description": "Yalnız-oxuma SELECT sorğusu birbaşa 5 səhifəlik Azərbaycan dilində rəhbərlik PDF-inə çevrilir. Hər hesabatda proqnozlar və anomaliya xəbərdarlıqları yer alır.",
+        "tags": ["FastAPI", "WeasyPrint", "statistics/ML"],
+        "icon": "doc"
+      },
+      {
+        "title": "Tələbnamə sorğu portalı",
+        "description": "Rol əsaslı daxili sorğu axını kağız formaları və dağınıq yazışmaları əvəz edir. Şöbələr hər təsdiqi müraciətdən icraya qədər izləyir.",
+        "tags": ["Node.js", "Express", "nginx"],
+        "icon": "form"
+      },
+      {
+        "title": "Ironbeat",
+        "description": "Proqram generatoru, məşq gündəliyi və sosial bölməsi olan quraşdırıla bilən məşq planlayıcı PWA. 5 dildə gündəlik məşqlər üçün hazırlanıb.",
+        "tags": ["React", "TypeScript", "Supabase"],
         "icon": "bell"
       }
     ]

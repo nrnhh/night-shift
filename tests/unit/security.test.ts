@@ -37,6 +37,6 @@ describe('security baseline', () => {
     expect(html).toContain("default-src 'self'");
     expect(html).toContain('name="referrer" content="no-referrer"');
     expect(html).not.toMatch(/style="/i);
-    expect(html).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>/i);
+    expect(html).not.toMatch(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>/i);
   });
 });

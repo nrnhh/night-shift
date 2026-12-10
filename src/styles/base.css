@@ -27,6 +27,32 @@ a {
   color: inherit;
 }
 
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -100px;
+  z-index: 40;
+  background: #0d0a0a;
+  color: #f3eee4;
+  border: 2px solid #f3eee4;
+  box-shadow: 4px 4px 0 var(--red);
+  padding: 10px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font: 700 15px/1 "Archivo Narrow", sans-serif;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
 .svg-defs {
   position: absolute;
   width: 0;
@@ -61,13 +87,35 @@ a {
   position: absolute;
   left: 0;
   right: 0;
+  width: 100%;
   height: 38px;
   z-index: 3;
   pointer-events: none;
+  display: block;
 }
 
 .torn-top {
   top: -1px;
+}
+
+.glyph-probe {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+  font-size: 32px;
+}
+
+.glyph-probe-display {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-weight: 900;
+}
+
+.glyph-probe-body {
+  font-family: "Archivo Narrow", Arial, sans-serif;
+  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {

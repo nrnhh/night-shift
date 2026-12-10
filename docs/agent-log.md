@@ -1,0 +1,12 @@
+## 2026-12-10 12:19 — Night Shift polish + Pages release (Antigravity)
+- Commit: feat/polish squash-merged to main · Deploy: yes, https://nrnhh.github.io/night-shift/
+- Changed:
+  - Ported `reference/original.html` 1:1 into modular Vite + vanilla TypeScript with self-hosted Bodoni Moda & Archivo Narrow fonts and bundled GSAP + ScrollTrigger.
+  - Added full EN/AZ bilingual support (`src/content/{en,az}.json`), `EN · AZ` toggle with `localStorage` persistence, `hreflang` alternates, and AZ diacritic glyph verification.
+  - Upgraded ink art with hand-inked hero sticker hand, bottle-gripping hand, theatre curtain/column pour backdrop, deterministic torn edges between all scenes, and optional build-time `public/me.jpg` duotone portrait.
+  - Rebuilt Case files with 9 verified projects, the "By the numbers" band (16 / 12 / 4 / 4), and generic "Security by default" band; added SEO metadata, JSON-LD `Person`, `public/og.png`, `favicon.svg`, `robots.txt`, `sitemap.xml`, and ink-styled `404.html`.
+  - Tuned mobile performance and UX (lazy-loaded GSAP, `content-visibility: auto` on fixed-height offscreen artwork, IO-gated pour rAF, 44px targets, reduced-motion static states), reaching Lighthouse Mobile 98/100/100/100 (LCP 1.92s).
+- Migrations/functions: none
+- Tests: unit 8/8 / e2e 45/45 (desktop Chromium, iPhone 15 WebKit, Pixel 7 Chromium), all green
+- Owner action needed: optional — drop `public/me.jpg` for hero duotone portrait or fill `contact.email` in `src/content/{en,az}.json`
+- Known issues / follow-ups: GitHub Pages cannot set HTTP response headers (`frame-ancestors`, HSTS); add Cloudflare in front of a custom domain if header-level CSP/HSTS is later required (documented in `SECURITY.md`).

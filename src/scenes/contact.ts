@@ -1,19 +1,9 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { clearNode, el, seededRandom, svgEl } from '../dom';
+import { createTornEdge } from '../art/torn';
+import { clearNode, el } from '../dom';
+import { loadGsap } from '../gsap-loader';
 import type { SiteContent } from '../i18n';
 
 let cleanup: (() => void) | null = null;
-
-function buildTear(pathEl: SVGPathElement, seed: number): void {
-  const rand = seededRandom(seed);
-  const rnd = (a: number, b: number) => a + rand() * (b - a);
-  let t = 'M0 0 H1000 V14';
-  for (let x = 1000; x >= 0; x -= rnd(14, 40)) {
-    t += ` L${x.toFixed(0)} ${rnd(4, 36).toFixed(0)}`;
-  }
-  pathEl.setAttribute('d', `${t} L0 10 Z`);
-}
 
 export function init(root: HTMLElement, content: SiteContent): void {
   destroy();
@@ -25,15 +15,7 @@ export function init(root: HTMLElement, content: SiteContent): void {
     'aria-labelledby': 'contactT',
   });
 
-  const torn = svgEl('svg', {
-    class: 'torn torn-top',
-    viewBox: '0 0 1000 38',
-    preserveAspectRatio: 'none',
-    'aria-hidden': 'true',
-  });
-  const tear = svgEl('path', { id: 'tear', fill: '#0d0a0a' });
-  buildTear(tear, 707);
-  torn.appendChild(tear);
+  const torn = createTornEdge('#0d0a0a', 1606);
 
   const heading = el('h2', { id: 'contactT' });
   content.contact.headingLines.forEach((line, idx) => {
@@ -79,25 +61,33 @@ export function init(root: HTMLElement, content: SiteContent): void {
   root.appendChild(section);
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let tween: gsap.core.Tween | null = null;
+  let cancelled = false;
+  let killTween: (() => void) | null = null;
+
   if (!reduce) {
-    try {
-      gsap.registerPlugin(ScrollTrigger);
-      tween = gsap.from(heading, {
-        yPercent: 40,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: section, start: 'top 70%' },
+    loadGsap()
+      .then(({ gsap }) => {
+        if (cancelled) return;
+        const tween = gsap.from(heading, {
+          yPercent: 40,
+          opacity: 0,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: section, start: 'top 70%' },
+        });
+        killTween = () => {
+          tween.scrollTrigger?.kill();
+          tween.kill();
+        };
+      })
+      .catch(() => {
+        // static fallback
       });
-    } catch {
-      // static fallback
-    }
   }
 
   cleanup = () => {
-    tween?.scrollTrigger?.kill();
-    tween?.kill();
+    cancelled = true;
+    killTween?.();
   };
 }
 
